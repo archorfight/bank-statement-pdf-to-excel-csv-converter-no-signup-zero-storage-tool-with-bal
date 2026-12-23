@@ -364,36 +364,7 @@ export default function StatementConverter({
     setShowQboCard(true);
   };
 
-  const updateRow = (id: number, patch: Partial<Pick<TxRow, "date" | "desc" | "amount">>) => {
-    setRows((current) => (current ? current.map((r) => (r.id === id ? { ...r, ...patch } : r)) : current));
-  };
-  const addRow = () => {
-    setRows((current) =>
-      current
-        ? [...current, { id: (current[current.length - 1]?.id ?? 0) + 1, date: "", desc: "", amount: 0, balance: null }]
-        : current,
-    );
-  };
-  const removeRow = (id: number) => {
-    setRows((current) => (current ? current.filter((r) => r.id !== id) : current));
-  };
-
-  const reset = () => {
-    setFileName(null);
-    setRows(null);
-    setErr(null);
-    setOb(DEFAULT_OB);
-    setCb(DEFAULT_CB);
-    setPageCount(0);
-    setAutoFilled(null);
-    setFallbackYear(null);
-    setLimitHit(null);
-    setExportNote(null);
-    setShowQboCard(false);
-    bytesRef.current = null;
-    hashRef.current = null;
-    if (fileInputRef.current) fileInputRef.current.value = "";
-  };
+  
 
   const fileInput = (
     <input
@@ -431,32 +402,35 @@ export default function StatementConverter({
           </p>
         </Dropzone>
       </div>
-      <Fields columns={2}>
-        <Field label={s.obLabel} htmlFor="bsc-ob">
-          <input
-            id="bsc-ob"
-            data-tool-input="ob"
-            className="ss-input"
-            inputMode="decimal"
-            autoComplete="off"
-            value={ob}
-            placeholder={s.obPlaceholder}
-            onChange={(e) => setOb(e.target.value)}
-          />
-        </Field>
-        <Field label={s.cbLabel} htmlFor="bsc-cb">
-          <input
-            id="bsc-cb"
-            data-tool-input="cb"
-            className="ss-input"
-            inputMode="decimal"
-            autoComplete="off"
-            value={cb}
-            placeholder={s.cbPlaceholder}
-            onChange={(e) => setCb(e.target.value)}
-          />
-        </Field>
-      </Fields>
+      <details className="bsc-more">
+        <summary>{s.moreOptions}</summary>
+        <Fields columns={2}>
+          <Field label={s.obLabel} htmlFor="bsc-ob">
+            <input
+              id="bsc-ob"
+              data-tool-input="ob"
+              className="ss-input"
+              inputMode="decimal"
+              autoComplete="off"
+              value={ob}
+              placeholder={s.obPlaceholder}
+              onChange={(e) => setOb(e.target.value)}
+            />
+          </Field>
+          <Field label={s.cbLabel} htmlFor="bsc-cb">
+            <input
+              id="bsc-cb"
+              data-tool-input="cb"
+              className="ss-input"
+              inputMode="decimal"
+              autoComplete="off"
+              value={cb}
+              placeholder={s.cbPlaceholder}
+              onChange={(e) => setCb(e.target.value)}
+            />
+          </Field>
+        </Fields>
+      </details>
       <div className="capability-actions">
         <PrimaryAction
           className="primary"
@@ -474,9 +448,6 @@ export default function StatementConverter({
         >
           {busy ? s.parseWorking : fileName ? s.parseReady : s.parseNotReady}
         </PrimaryAction>
-        <button type="button" className="ss-ghost" onClick={reset}>
-          {s.reset}
-        </button>
       </div>
     </div>
   );
@@ -561,50 +532,17 @@ export default function StatementConverter({
                     <th scope="col">{s.descHeader}</th>
                     <th scope="col">{s.amountHeader}</th>
                     <th scope="col">{s.balanceHeader}</th>
-                    <th scope="col">
-                      <span className="ss-visually-hidden">{s.removeRow}</span>
-                    </th>
                   </tr>
                 </thead>
                 <tbody>
                   {rows.map((row) => (
                     <tr key={row.id}>
-                      <td>
-                        <input
-                          className="ss-input bsc-cell"
-                          value={row.date}
-                          aria-label={`${s.dateHeader} ${row.id}`}
-                          onChange={(e) => updateRow(row.id, { date: e.target.value })}
-                        />
-                      </td>
-                      <td>
-                        <input
-                          className="ss-input bsc-cell bsc-cell-desc"
-                          value={row.desc}
-                          aria-label={`${s.descHeader} ${row.id}`}
-                          onChange={(e) => updateRow(row.id, { desc: e.target.value })}
-                        />
-                      </td>
-                      <td>
-                        <input
-                          className="ss-input bsc-cell bsc-cell-amount"
-                          inputMode="decimal"
-                          value={Number.isFinite(row.amount) ? String(row.amount) : ""}
-                          aria-label={`${s.amountHeader} ${row.id}`}
-                          onChange={(e) => updateRow(row.id, { amount: money(e.target.value) })}
-                        />
+                      <td className="bsc-cell">{row.date}</td>
+                      <td className="bsc-cell bsc-cell-desc">{row.desc}</td>
+                      <td className="bsc-cell bsc-cell-amount">
+                        {Number.isFinite(row.amount) ? fmtSigned(row.amount) : "—"}
                       </td>
                       <td className="bsc-balance">{row.balance !== null ? fmtMoney(row.balance) : "—"}</td>
-                      <td>
-                        <button
-                          type="button"
-                          className="ss-ghost bsc-row-del"
-                          aria-label={`${s.removeRow} ${row.id}`}
-                          onClick={() => removeRow(row.id)}
-                        >
-                          ×
-                        </button>
-                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -614,9 +552,6 @@ export default function StatementConverter({
           {check?.ok ? (
             <>
               <div className="bsc-actions-row">
-                <button type="button" className="ss-ghost" onClick={addRow}>
-                  {s.addRow}
-                </button>
                 <div className="bsc-exports">
                   <button type="button" className="ss-secondary" onClick={() => void doExport("csv")}>
                     {s.exportCsv}
