@@ -27,8 +27,8 @@ a:hover{color:var(--accent-deep);}
   transition:background-color .15s ease,transform .15s ease;}
 .ss-primary:hover{background:var(--accent-deep);}
 .ss-primary:active{background:#0f4028;transform:translateY(1px);}
-.ss-primary[aria-disabled="true"]{background:#9dc3ad;color:#f2f7f3;border-color:#9dc3ad;cursor:not-allowed;}
-.ss-primary[aria-disabled="true"]:hover{background:#8fb9a2;}
+.ss-primary[aria-disabled="true"]{opacity:1;cursor:pointer;}
+
 
  
 .ss-secondary{background:var(--surface);color:var(--accent-deep);border:1.5px solid var(--accent);

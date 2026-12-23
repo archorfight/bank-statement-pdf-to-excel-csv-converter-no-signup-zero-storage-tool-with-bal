@@ -351,14 +351,17 @@ async function contactPost(env, request) {
     return json({ error: "bad_request" }, 400);
   }
   const email = typeof body?.email === "string" ? body.email.trim().slice(0, 200) : "";
+  const name = typeof body?.name === "string" ? body.name.trim().slice(0, 200) : "";
   const message = typeof body?.message === "string" ? body.message.trim().slice(0, 20000) : "";
-  const page = typeof body?.page === "string" ? body.page.slice(0, 200) : null;
+  const page = typeof body?.page === "string" ? body.page.slice(0, 200) : "/contact/";
   const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   if (!valid || !message) return json({ error: "bad_request", detail: "An email address and a message are required." }, 400);
-  const id = "msg_" + crypto.randomUUID().replace(/-/g, "").slice(0, 20);
+  // The inbox table is the platform's (owner Studio reads production's rows):
+  // id "msg_" + 16 hex, path, payload JSON with name, email and message, ISO time.
+  const id = "msg_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16);
   await env.DB.prepare(
-    "INSERT INTO shipsite_contact_messages (id, email, message, page, status, created_at) VALUES (?, ?, ?, ?, 'new', ?)"
-  ).bind(id, email, message, page, now()).run();
+    "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)"
+  ).bind(id, page, JSON.stringify({ name, email, message }), now()).run();
   return json({ stored: true, id });
 }
 

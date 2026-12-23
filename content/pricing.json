@@ -32,7 +32,7 @@
         },
         {
           "title": "60-Page Pack",
-          "body": "$9.99 once — about $0.17 per page. 60 pages that never expire, 5 files per batch, XLSX, CSV and QBO export. For a statement backlog or tax season without a subscription."
+          "body": "$9.99 once — about $0.17 per page. 60 pages that never expire: enough to clear a backlog of ten 6-page statements, or get through tax season without a subscription."
         }
       ]
     },
@@ -115,8 +115,7 @@
             "recordKey": "limit-expiry",
             "observedAt": "2026-12-23"
           }
-        ],
-        "lastCheckedAt": "2026-12-23"
+        ]
       }
     },
     {
