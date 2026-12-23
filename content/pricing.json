@@ -1,0 +1,167 @@
+{
+  "title": "Pricing – Bank Statement Converter: Free Daily Pages & Plans",
+  "description": "Free daily pages with no signup, monthly and annual plans for more volume and QuickBooks export, or a one-time page pack. Prices and limits side by side.",
+  "h1": "Pricing",
+  "heroText": "Plans for people who turn statements into books every month. Start free on the converter itself; pay when you need more pages, bigger batches or QuickBooks export.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Monthly and annual billing for the subscriptions, a one-time pack alongside them. Every paid tier includes the same balance-checked conversion.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Convert 2 pages a day with no signup: the balance-checked transaction table, XLSX and CSV export, one file at a time. [Use it now](/)."
+        },
+        {
+          "title": "Plus",
+          "body": "$9 a month. Try Plus free for 14 days — no card needed. 120 pages a month, 5 files per batch, XLSX, CSV and QBO export for QuickBooks import. For one or two accounts."
+        },
+        {
+          "title": "Plus annual",
+          "body": "$7.50 a month — save 17%, billed $90 yearly. Same 120 pages a month and 5-file batches as Plus monthly."
+        },
+        {
+          "title": "Pro",
+          "body": "$19 a month. 400 pages a month for several accounts, 25 files per batch, all export formats, and priority help with statement layouts that don't parse."
+        },
+        {
+          "title": "Pro annual",
+          "body": "$15.83 a month — save 17%, billed $190 yearly. The full Pro allowance at the yearly rate."
+        },
+        {
+          "title": "60-Page Pack",
+          "body": "$9.99 once — about $0.17 per page. 60 pages that never expire, 5 files per batch, XLSX, CSV and QBO export. For a statement backlog or tax season without a subscription."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What differs between the plans",
+      "body": "The limits that change, in one table.",
+      "table": {
+        "caption": "Plan limits compared",
+        "columns": [
+          "Free",
+          "Plus",
+          "Pro",
+          "60-Page Pack"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pages",
+              "2 per day",
+              "120 a month",
+              "400 a month"
+            ],
+            "status": "working",
+            "recordKey": "limit-pages",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Files per batch",
+              "1",
+              "5",
+              "25"
+            ],
+            "status": "working",
+            "recordKey": "limit-batch",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "XLSX and CSV export",
+              "Yes",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "limit-spreadsheet",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "QuickBooks (QBO) export",
+              "No",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "limit-qbo",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Priority layout support",
+              "No",
+              "No",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "limit-priority",
+            "observedAt": "2026-12-23"
+          },
+          {
+            "cells": [
+              "Pages expire",
+              "Daily reset",
+              "Monthly reset",
+              "Monthly reset"
+            ],
+            "status": "working",
+            "recordKey": "limit-expiry",
+            "observedAt": "2026-12-23"
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
+    },
+    {
+      "id": "payment",
+      "title": "Payment",
+      "body": "Payments run on Stripe; card, Apple Pay, Google Pay and Link are accepted, and the hosted checkout states any tax."
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Cancelling, trials and refunds, briefly."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I cancel a subscription?",
+      "answer": "Yes, anytime, from your account. You keep the plan's allowance to the end of the paid period, and it simply doesn't renew after that."
+    },
+    {
+      "question": "What happens to the pages I haven't used when I cancel?",
+      "answer": "Unused subscription pages stay available until the paid period ends, then they lapse with the plan. Pages from a one-time pack are yours until spent, and are not tied to a subscription."
+    },
+    {
+      "question": "How does the 14-day trial work?",
+      "answer": "It unlocks the Plus plan for 14 days without asking for a card, once per customer. When it ends, the plan starts billing unless you cancel first — nothing is charged if you never entered payment details."
+    },
+    {
+      "question": "Do you offer refunds?",
+      "answer": "The [refund policy](/refund/) sets out when a refund applies and how to request one. If the tool fails on your statements, [write to us](/contact/) first — many layout problems are fixable within a day."
+    },
+    {
+      "question": "Can I use the converter without an account?",
+      "answer": "Yes. The free daily pages need no signup and no email — open the tool and convert. An account is only for subscriptions, packs and their allowances."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Bank Statement Converter",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+}

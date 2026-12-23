@@ -1,0 +1,39 @@
+{
+  "title": "Terms of Service – Bank Statement Converter",
+  "description": "The terms of Bank Statement Converter: acceptable use, the accuracy boundary, liability, account termination, and independence from the brands it names.",
+  "h1": "Terms of Service",
+  "heroText": "The short version: convert only statements you have the right to convert, verify results before you rely on them, and don't abuse the service.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "use",
+      "title": "Acceptable use",
+      "body": "Convert bank statements you own or are authorised to handle, for lawful purposes. Don't attempt to disrupt the service, resell it as your own, or work around plan limits."
+    },
+    {
+      "id": "accuracy",
+      "title": "Accuracy and no warranty",
+      "body": "The balance check is a strong signal, not a guarantee: the tool is provided as is, without a promise that every conversion is complete or correct. You are responsible for checking results before you file, import or act on them."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "To the extent the law allows, this site is not liable for losses that follow from a conversion you relied on without checking, or from service interruptions."
+    },
+    {
+      "id": "termination",
+      "title": "Accounts and termination",
+      "body": "Accounts may be suspended or ended for abuse of these terms. Paid periods already running keep their allowance until the period ends."
+    },
+    {
+      "id": "independence",
+      "title": "Independence and trademarks",
+      "body": "Bank Statement Converter is an independent site and is not affiliated with, endorsed by or sponsored by Intuit, QuickBooks or any bank. Those names are trademarks of their respective owners, named here only to describe the file formats and statements the tool works with."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service"
+  }
+}

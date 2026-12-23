@@ -1,0 +1,24 @@
+{
+  "title": "Cookie Notice – Bank Statement Converter",
+  "description": "This site sets no advertising or tracking cookies. Only the cookies sign-in and checkout need, and how to clear them.",
+  "h1": "Cookie Notice",
+  "heroText": "This site runs no advertising and no tracking, so its cookie use is as small as it gets.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "categories",
+      "title": "Which cookies the site uses",
+      "body": "Only the strictly necessary ones: the cookies that keep you signed in, and the cookies the hosted checkout needs to take a payment. There are no advertising, analytics or tracking cookies of any other kind."
+    },
+    {
+      "id": "withdrawal",
+      "title": "Consent and withdrawing it",
+      "body": "No consent banner is needed because nothing non-essential is set. To withdraw even the essential ones, clear this site's cookies in your browser settings; sign-in and checkout will simply stop working until you sign in or check out again."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Notice"
+  }
+}

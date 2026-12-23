@@ -1,0 +1,11 @@
+{
+  "available": [
+    "/images/entities/limit-pages.svg",
+    "/images/entities/limit-batch.svg",
+    "/images/entities/limit-spreadsheet.svg",
+    "/images/entities/limit-qbo.svg",
+    "/images/entities/limit-priority.svg",
+    "/images/entities/limit-expiry.svg"
+  ],
+  "missing": []
+}

@@ -1,0 +1,54 @@
+{
+  "title": "Refund Policy – Bank Statement Converter",
+  "description": "How refunds and cancellations work for Bank Statement Converter plans and the 60-Page Pack, and how to request one through the contact form.",
+  "h1": "Refunds and cancellations",
+  "heroText": "Paid plans and the 60-Page Pack are sold through the pricing page, and this page states how a payment can be refunded and a plan cancelled. If a conversion on this site did not work for your pdf bank statement, you do not need a refund to fix it: write through the form on the contact page and the same person who built the converter will look at the file.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "free-use",
+      "title": "Free use",
+      "body": "Converting a pdf bank statement to Excel, a bank statement to csv, or a QBO file costs nothing up to the free daily page allowance, and no signup or card is required for it, so there is nothing to refund for free use. Files stay on your device during a conversion; the tool is zero storage by design, which is also why a refund never involves deleting stored documents: none were kept."
+    },
+    {
+      "id": "subscriptions",
+      "title": "Plans and subscriptions",
+      "body": "The paid plans are described on the pricing page. Cancelling a subscription stops the next charge and keeps the plan active until the end of the period you already paid for. Cancellation and refunds are handled by writing to the owner through the contact form; state the payment email address, the plan name and the date of the charge so the request can be matched to the payment."
+    },
+    {
+      "id": "one-time-packs",
+      "title": "The 60-Page Pack",
+      "body": "The 60-Page Pack is a one-time purchase of pages, not a subscription, so nothing renews after it. If a pack does not work for you, request a refund through the contact form with the payment email address and the date of purchase. Once pages from a pack have been used, the refund is asked for the unused pages, not the whole pack."
+    },
+    {
+      "id": "how-refunds-work",
+      "title": "How a refund is paid",
+      "body": "An approved refund goes back to the original payment method. The site is run by one person, so a refund is confirmed by a person, not instantly; you receive a reply through the contact form when it has been processed. Questions about what a plan includes are answered on the pricing page before you buy, which is the faster way to avoid a refund in the first place."
+    },
+    {
+      "id": "other-questions",
+      "title": "Other questions",
+      "body": "If a conversion lost a transaction row, showed an opening balance that does not match your statement, or the balance verification flags a difference you cannot explain, that is a support question rather than a payment one: describe the bank, the period and the expected result in the form and it will be treated as a bug to fix. The full legal terms of sale are in the Terms of Service, and how visitor data is handled is in the Privacy Policy."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refunds and cancellations",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Bank Statement Converter"
+    }
+  }
+}

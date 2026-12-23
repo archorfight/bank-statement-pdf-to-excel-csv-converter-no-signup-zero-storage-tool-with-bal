@@ -1,0 +1,38 @@
+{
+  "title": "Privacy Policy – Bank Statement Converter",
+  "description": "What Bank Statement Converter handles: statements parsed in your browser and never stored, an account email, and payments held by the payment provider.",
+  "h1": "Privacy Policy",
+  "heroText": "The tool is built so that there is almost nothing to protect: your statements are parsed on your own device and never uploaded.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "data",
+      "title": "What the site handles",
+      "body": "Three kinds of data, each with a purpose.",
+      "items": [
+        {
+          "title": "Your statement files",
+          "body": "Parsed in your browser for the conversion you asked for. They are never uploaded, never kept, and gone when you close the tab."
+        },
+        {
+          "title": "Account email",
+          "body": "Given at sign-in, used for your account, purchases and the notices that go with them. Deleted on request when the account closes."
+        },
+        {
+          "title": "Payment details",
+          "body": "Held by the hosted payment provider at checkout, never by this site. We see only a payment record."
+        }
+      ]
+    },
+    {
+      "id": "rights",
+      "title": "Your rights and how to reach us",
+      "body": "Ask for a copy or deletion of your account data, or raise any privacy question, through the form on the [contact page](/contact/). Because statements never leave your browser, there is nothing to request or delete on their account — only your own email record is held."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy"
+  }
+}

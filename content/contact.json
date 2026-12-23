@@ -1,0 +1,42 @@
+{
+  "title": "Contact Bank Statement Converter",
+  "description": "Write to the owner of Bank Statement Converter: a result that looks wrong, a statement layout that won't parse, a billing question or a privacy request.",
+  "h1": "Contact",
+  "heroText": "This site is run by its owner, and every message through the form is read by the same person who built the converter. Tell us what you were converting and what happened, and we'll take it from there.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to include",
+      "body": "The more precise the message, the faster it can be acted on.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Name the bank, describe the rows that came out wrong, and say what the statement itself shows — the amounts and the closing balance you expected."
+        },
+        {
+          "title": "A layout that won't parse",
+          "body": "Say the bank and roughly how the statement is laid out. Pro includes priority work on layouts that fail."
+        },
+        {
+          "title": "Billing or a plan question",
+          "body": "Give the email you used at checkout so the purchase can be found."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say which data you're asking about; account data is deleted on request."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What this site can't help with",
+      "body": "Tax and bookkeeping advice, recovering a file you didn't export, or contacting your bank on your behalf are all outside what we can do — the converter does one job, and support covers that job."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact Bank Statement Converter"
+  }
+}
