@@ -192,6 +192,14 @@
   border-color: var(--accent);
   background: #f4f9f5;
 }
+/* tool text inputs keep a visible edge on the white surface (3:1 against it) */
+.ss-input {
+  border: 1.5px solid #5e8f74;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.35em 0.6em;
+}
 .ss-ghost:active {
   background: #e3efe7;
 }
