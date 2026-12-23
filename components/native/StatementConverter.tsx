@@ -364,16 +364,7 @@ export default function StatementConverter({
     setShowQboCard(true);
   };
 
-  const updateRow = (id: number, patch: Partial<Pick<TxRow, "date" | "desc" | "amount">>) => {
-    setRows((current) => (current ? current.map((r) => (r.id === id ? { ...r, ...patch } : r)) : current));
-  };
-  const addRow = () => {
-    setRows((current) =>
-      current
-        ? [...current, { id: (current[current.length - 1]?.id ?? 0) + 1, date: "", desc: "", amount: 0, balance: null }]
-        : current,
-    );
-  };
+  
 
   const fileInput = (
     <input
@@ -546,30 +537,10 @@ export default function StatementConverter({
                 <tbody>
                   {rows.map((row) => (
                     <tr key={row.id}>
-                      <td>
-                        <input
-                          className="ss-input bsc-cell"
-                          value={row.date}
-                          aria-label={`${s.dateHeader} ${row.id}`}
-                          onChange={(e) => updateRow(row.id, { date: e.target.value })}
-                        />
-                      </td>
-                      <td>
-                        <input
-                          className="ss-input bsc-cell bsc-cell-desc"
-                          value={row.desc}
-                          aria-label={`${s.descHeader} ${row.id}`}
-                          onChange={(e) => updateRow(row.id, { desc: e.target.value })}
-                        />
-                      </td>
-                      <td>
-                        <input
-                          className="ss-input bsc-cell bsc-cell-amount"
-                          inputMode="decimal"
-                          value={Number.isFinite(row.amount) ? String(row.amount) : ""}
-                          aria-label={`${s.amountHeader} ${row.id}`}
-                          onChange={(e) => updateRow(row.id, { amount: money(e.target.value) })}
-                        />
+                      <td className="bsc-cell">{row.date}</td>
+                      <td className="bsc-cell bsc-cell-desc">{row.desc}</td>
+                      <td className="bsc-cell bsc-cell-amount">
+                        {Number.isFinite(row.amount) ? fmtSigned(row.amount) : "—"}
                       </td>
                       <td className="bsc-balance">{row.balance !== null ? fmtMoney(row.balance) : "—"}</td>
                     </tr>
@@ -581,9 +552,6 @@ export default function StatementConverter({
           {check?.ok ? (
             <>
               <div className="bsc-actions-row">
-                <button type="button" className="ss-ghost" onClick={addRow}>
-                  {s.addRow}
-                </button>
                 <div className="bsc-exports">
                   <button type="button" className="ss-secondary" onClick={() => void doExport("csv")}>
                     {s.exportCsv}
