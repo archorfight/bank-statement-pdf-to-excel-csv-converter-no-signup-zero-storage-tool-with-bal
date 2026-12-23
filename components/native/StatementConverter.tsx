@@ -374,26 +374,6 @@ export default function StatementConverter({
         : current,
     );
   };
-  const removeRow = (id: number) => {
-    setRows((current) => (current ? current.filter((r) => r.id !== id) : current));
-  };
-
-  const reset = () => {
-    setFileName(null);
-    setRows(null);
-    setErr(null);
-    setOb(DEFAULT_OB);
-    setCb(DEFAULT_CB);
-    setPageCount(0);
-    setAutoFilled(null);
-    setFallbackYear(null);
-    setLimitHit(null);
-    setExportNote(null);
-    setShowQboCard(false);
-    bytesRef.current = null;
-    hashRef.current = null;
-    if (fileInputRef.current) fileInputRef.current.value = "";
-  };
 
   const fileInput = (
     <input
@@ -431,32 +411,35 @@ export default function StatementConverter({
           </p>
         </Dropzone>
       </div>
-      <Fields columns={2}>
-        <Field label={s.obLabel} htmlFor="bsc-ob">
-          <input
-            id="bsc-ob"
-            data-tool-input="ob"
-            className="ss-input"
-            inputMode="decimal"
-            autoComplete="off"
-            value={ob}
-            placeholder={s.obPlaceholder}
-            onChange={(e) => setOb(e.target.value)}
-          />
-        </Field>
-        <Field label={s.cbLabel} htmlFor="bsc-cb">
-          <input
-            id="bsc-cb"
-            data-tool-input="cb"
-            className="ss-input"
-            inputMode="decimal"
-            autoComplete="off"
-            value={cb}
-            placeholder={s.cbPlaceholder}
-            onChange={(e) => setCb(e.target.value)}
-          />
-        </Field>
-      </Fields>
+      <details className="bsc-more">
+        <summary>{s.moreOptions}</summary>
+        <Fields columns={2}>
+          <Field label={s.obLabel} htmlFor="bsc-ob">
+            <input
+              id="bsc-ob"
+              data-tool-input="ob"
+              className="ss-input"
+              inputMode="decimal"
+              autoComplete="off"
+              value={ob}
+              placeholder={s.obPlaceholder}
+              onChange={(e) => setOb(e.target.value)}
+            />
+          </Field>
+          <Field label={s.cbLabel} htmlFor="bsc-cb">
+            <input
+              id="bsc-cb"
+              data-tool-input="cb"
+              className="ss-input"
+              inputMode="decimal"
+              autoComplete="off"
+              value={cb}
+              placeholder={s.cbPlaceholder}
+              onChange={(e) => setCb(e.target.value)}
+            />
+          </Field>
+        </Fields>
+      </details>
       <div className="capability-actions">
         <PrimaryAction
           className="primary"
@@ -474,9 +457,6 @@ export default function StatementConverter({
         >
           {busy ? s.parseWorking : fileName ? s.parseReady : s.parseNotReady}
         </PrimaryAction>
-        <button type="button" className="ss-ghost" onClick={reset}>
-          {s.reset}
-        </button>
       </div>
     </div>
   );
@@ -561,9 +541,6 @@ export default function StatementConverter({
                     <th scope="col">{s.descHeader}</th>
                     <th scope="col">{s.amountHeader}</th>
                     <th scope="col">{s.balanceHeader}</th>
-                    <th scope="col">
-                      <span className="ss-visually-hidden">{s.removeRow}</span>
-                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -595,16 +572,6 @@ export default function StatementConverter({
                         />
                       </td>
                       <td className="bsc-balance">{row.balance !== null ? fmtMoney(row.balance) : "—"}</td>
-                      <td>
-                        <button
-                          type="button"
-                          className="ss-ghost bsc-row-del"
-                          aria-label={`${s.removeRow} ${row.id}`}
-                          onClick={() => removeRow(row.id)}
-                        >
-                          ×
-                        </button>
-                      </td>
                     </tr>
                   ))}
                 </tbody>

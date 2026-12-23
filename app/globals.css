@@ -1,6 +1,18 @@
 @import "tailwindcss";
 @import "./frame-theme.css";
 
+/* The design direction's display floor is one step above the kit default
+   (displayFloorBoost: 1): the display size reads as a display, not a heading. */
+@theme inline {
+  --text-display: var(--step-5);
+}
+
+/* Document titles (every page's h1, level={1} Section) take the display size
+   from the design direction instead of the kit's step-4 heading step. */
+.ss-doc-head h1 {
+  font-size: var(--text-display);
+}
+
 /* This site's stylesheet. It is the site's own file: its engineer writes the
    look here (the :root colour, font, radius and motion values, the base
    styles, anything else). The geometry is the platform's: app/frame.css
@@ -154,10 +166,19 @@
   text-align: right;
   white-space: nowrap;
 }
-.bsc-row-del {
-  min-height: 36px;
-  min-width: 36px;
-  padding: 0.25em 0.5em;
+.bsc-more {
+  margin-block: var(--space-xs) 0;
+}
+.bsc-more > summary {
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 0.9em;
+}
+.bsc-more > summary:hover {
+  color: var(--text);
+}
+.bsc-more[open] > summary {
+  margin-block-end: var(--space-xs);
 }
 .bsc-cell-amount {
   text-align: right;

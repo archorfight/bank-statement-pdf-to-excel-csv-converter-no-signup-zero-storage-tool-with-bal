@@ -38,6 +38,7 @@ const primary = {
   failedTitle: "Balance check failed",
   failedLine: "The rows add to {implied} — {ob} opening + {sum} in rows — but the closing balance entered is {cb}: a difference of {diff}.",
   failedHint: "Fix the amounts in the table below, or correct the opening and closing balances, then export.",
+  moreOptions: "More options",
   addRow: "Add a row",
   removeRow: "Remove row",
   dateHeader: "Date",
