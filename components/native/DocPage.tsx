@@ -26,7 +26,7 @@ export default function DocPage({ route, content, config }: PageProps) {
   const modified = typeof schema.dateModified === "string" ? schema.dateModified : null;
   return (
     <>
-      <SiteHeader config={config} current={route.path} />
+      <SiteHeader config={config} />
       <main id="main">
         <Section id="doc-top" title={content.h1} level={1} lead={content.heroText} className="ss-doc-head">
           {modified ? (

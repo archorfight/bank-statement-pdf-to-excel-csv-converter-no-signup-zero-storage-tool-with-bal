@@ -16,7 +16,7 @@ export default function ContactPage({ route, content, config }: PageProps) {
   const strings = uiStringsFor("en");
   return (
     <>
-      <SiteHeader config={config} current={route.path} />
+      <SiteHeader config={config} />
       <main id="main">
         <Section id="contact-top" title={content.h1} level={1} lead={content.heroText} className="ss-doc-head">
           <div className="bsc-contact-row">

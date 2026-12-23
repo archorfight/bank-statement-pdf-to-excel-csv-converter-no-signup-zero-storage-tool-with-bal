@@ -8,23 +8,23 @@
     {
       "id": "what-to-write",
       "title": "What to include",
-      "body": "The more precise the message, the faster it can be acted on.",
+      "body": "The more precise the message, the faster it can be acted on. One thing you never need to send: the statement PDF itself. The converter parses it in your browser and this site has no copy of it, so a description of the layout is enough to start.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Name the bank, describe the rows that came out wrong, and say what the statement itself shows — the amounts and the closing balance you expected."
+          "body": "Name the bank, describe the rows that came out wrong, and say what the statement itself shows — the amounts and the closing balance you expected. A screenshot of the converted table helps; the original PDF only if we ask for it."
         },
         {
           "title": "A layout that won't parse",
-          "body": "Say the bank and roughly how the statement is laid out. Pro includes priority work on layouts that fail."
+          "body": "Say the bank and roughly how the statement is laid out — two amount columns, a running balance, or a table that continues over several pages. Pro includes priority work on layouts that fail."
         },
         {
           "title": "Billing or a plan question",
-          "body": "Give the email you used at checkout so the purchase can be found."
+          "body": "Give the email you used at checkout so the purchase can be found. Questions about the free daily pages need no account details at all."
         },
         {
           "title": "A privacy or deletion request",
-          "body": "Say which data you're asking about; account data is deleted on request."
+          "body": "Say which data you're asking about. Account data is deleted on request; statements themselves were never uploaded, so there is nothing of yours to delete there."
         }
       ]
     },

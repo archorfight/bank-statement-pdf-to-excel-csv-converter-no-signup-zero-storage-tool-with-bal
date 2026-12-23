@@ -60,7 +60,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
 
   return (
     <>
-      <SiteHeader config={config} current={route.path} />
+      <SiteHeader config={config} />
       <main id="main">
         <Section id="pricing-head" title={content.h1} level={1} lead={content.heroText} className="ss-doc-head" />
         {content.sections.map((section) => {
@@ -100,6 +100,7 @@ export default function PricingPage({ route, content, config }: PageProps) {
                               {row.cells.slice(1).map((cell, index) => (
                                 <td key={index}>{cell}</td>
                               ))}
+
                             </tr>
                           ))}
                         </tbody>

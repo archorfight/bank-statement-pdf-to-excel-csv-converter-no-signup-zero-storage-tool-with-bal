@@ -62,7 +62,7 @@ async function rateLimit(env, key, windowSeconds, max) {
   const row = await env.DB.prepare("SELECT window_start, count FROM rate_limits WHERE key = ?").bind(key).first();
   if (!row || at > new Date(new Date(row.window_start).getTime() + windowSeconds * 1000).toISOString()) {
     await env.DB.prepare(
-      "INSERT INTO rate_limits (key, window_start, count) VALUES (?, ?, 1) ON CONFLICT(key) DO UPDATE SET window_start = excluded.window_start, count = excluded.count"
+      "INSERT INTO rate_limits (key, window_start, count) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET window_start = excluded.window_start, count = excluded.count"
     ).bind(key, at, 1).run();
     return true;
   }
@@ -242,16 +242,60 @@ async function quotaConsume(env, request) {
   const pages = Number(body?.pages);
   if (!fileHash || !Number.isInteger(pages) || pages < 1 || pages > 4000) return json({ error: "bad_request" }, 400);
   const day = dayUtc();
+  const session = await sessionOf(env, request);
+  const ent = session
+    ? await env.DB.prepare("SELECT plan, pages_remaining FROM entitlements WHERE user_id = ?").bind(session.user_sub).first()
+    : null;
+
+  // A paid plan's pages are keyed by the account, not by the daily anonymous cap
+  // (contract: anonymous by IP/device hash, signed-in by account). The same file
+  // hash repeated the same day never decrements twice.
+  if (ent && ent.plan) {
+    const remaining = Math.max(0, Number(ent.pages_remaining) || 0);
+    // The same file consumed again the same day is idempotent: no second decrement.
+    const repeatEnt = await env.DB.prepare(
+      "SELECT pages_used FROM quota_usage WHERE subject_hash = ? AND day = ? AND last_file_hash = ?"
+    ).bind("u:" + session.user_sub, day, fileHash).first();
+    if (repeatEnt) {
+      return json({ remaining_pages: remaining, accepted: true, covered_pages: pages, remaining, daily_limit: DAY_LIMIT, plan: ent.plan });
+    }
+    const covered = Math.min(pages, remaining);
+    if (covered > 0) {
+      await env.DB.prepare("UPDATE entitlements SET pages_remaining = pages_remaining - ? WHERE user_id = ?").bind(covered, session.user_sub).run();
+    }
+    await env.DB.prepare(
+      "INSERT INTO quota_usage (subject_hash, day, pages_used, last_file_hash) VALUES (?, ?, 0, ?) ON CONFLICT(subject_hash, day) DO UPDATE SET last_file_hash = excluded.last_file_hash"
+    ).bind("u:" + session.user_sub, day, fileHash).run();
+    return json({
+      remaining_pages: remaining - covered,
+      accepted: covered === pages,
+      covered_pages: covered,
+      remaining: remaining - covered,
+      daily_limit: DAY_LIMIT,
+      plan: ent.plan,
+    });
+  }
+
   const existing = await env.DB.prepare("SELECT pages_used, last_file_hash FROM quota_usage WHERE subject_hash = ? AND day = ?").bind(hash, day).first();
-  if (existing && existing.last_file_hash === fileHash) {
+  // Pages this export may include: whatever allowance was still open when the file
+  // arrived. Full page counts are stored, so an idempotent repeat recomputes the
+  // same covered count exactly (used_before = stored - pages).
+  const repeat = Boolean(existing && existing.last_file_hash === fileHash);
+  const usedBefore = existing
+    ? Math.max(0, repeat ? existing.pages_used - pages : existing.pages_used)
+    : 0;
+  const covered = Math.min(pages, Math.max(0, DAY_LIMIT - usedBefore));
+  const respond = (remaining, accepted) =>
+    json({ remaining_pages: remaining, accepted, covered_pages: covered, remaining, daily_limit: DAY_LIMIT, plan: null });
+  if (repeat) {
     // Idempotency: the same file consumed again the same day keeps the same remaining count.
-    return json({ remaining_pages: Math.max(0, DAY_LIMIT - existing.pages_used), accepted: existing.pages_used <= DAY_LIMIT });
+    return respond(Math.max(0, DAY_LIMIT - existing.pages_used), existing.pages_used <= DAY_LIMIT);
   }
   const used = (existing?.pages_used ?? 0) + pages;
   await env.DB.prepare(
     "INSERT INTO quota_usage (subject_hash, day, pages_used, last_file_hash) VALUES (?, ?, ?, ?) ON CONFLICT(subject_hash, day) DO UPDATE SET pages_used = excluded.pages_used, last_file_hash = excluded.last_file_hash"
   ).bind(hash, day, used, fileHash).run();
-  return json({ remaining_pages: Math.max(0, DAY_LIMIT - used), accepted: used <= DAY_LIMIT });
+  return respond(Math.max(0, DAY_LIMIT - used), used <= DAY_LIMIT);
 }
 
 // ---- Payments (provider not connected: honest refusals, no second path)

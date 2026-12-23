@@ -6,7 +6,7 @@
 
 const primary = {
   // chrome
-  skipToContent: "Skip to the converter",
+  skipToContent: "Skip to content",
   menuLabel: "Menu",
 
   // converter — input

@@ -70,7 +70,7 @@ export default function HomePage({ content, config }: PageProps) {
   const blocks = sectionBlocks(content.sections, Boolean(content.faq?.length));
   return (
     <>
-      <SiteHeader config={config} current="/" skipHref="#tool" />
+      <SiteHeader config={config} skipHref="#tool" />
       <HeroTool id="tool" title={content.h1} intro={content.heroText}>
         <StatementConverter strings={strings} />
       </HeroTool>
@@ -78,7 +78,7 @@ export default function HomePage({ content, config }: PageProps) {
         {blocks.map((block, index) => {
           if (block.kind === "duo") {
             return (
-              <div className="bsc-duo" key={block.main.id ?? index}>
+              <div className="ss-container bsc-duo" key={block.main.id ?? index}>
                 <Section id={block.main.id} title={block.main.title} level={2}>
                   <Body text={block.main.body} />
                   <ol className="bsc-ledger-steps">

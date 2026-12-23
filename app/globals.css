@@ -48,18 +48,28 @@
    chrome details, pricing and legal pages). Geometry stays frame.css's. --- */
 .ss-skip {
   position: absolute;
-  left: -9999px;
-  top: 0;
-  z-index: 60;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
   background: var(--surface);
   color: var(--accent-deep);
   font-weight: 600;
   padding: 0.6em 1.1em;
   border: 2px solid var(--accent);
   border-radius: 0 0 var(--radius-sm) 0;
+  z-index: 60;
 }
 .ss-skip:focus {
-  left: 0;
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
 }
 .ss-visually-hidden {
   position: absolute !important;
@@ -317,15 +327,14 @@
   border: 2px solid var(--accent);
 }
 .bsc-badge {
-  position: absolute;
-  top: -0.85em;
-  left: 1.1rem;
+  align-self: flex-start;
   background: var(--accent);
   color: #ffffff;
   font-size: 0.75rem;
   font-weight: 700;
   border-radius: 999px;
   padding: 0.18em 0.75em;
+  margin-bottom: -0.35rem;
 }
 .bsc-price {
   margin: 0;
