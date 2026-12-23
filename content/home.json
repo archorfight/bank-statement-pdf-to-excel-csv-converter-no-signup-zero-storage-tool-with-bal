@@ -1,0 +1,90 @@
+{
+  "title": "Bank Statement Converter – PDF to Excel & CSV, Free, No Signup",
+  "description": "Turn a PDF bank statement into a checked, import-ready table. Runs in your browser, nothing stored, 2 free pages a day, no signup. Export XLSX, CSV or QBO.",
+  "h1": "Bank Statement Converter: PDF to Excel & CSV",
+  "heroText": "Drop in a PDF bank statement and this bank statement converter reads it into a clean transaction table — date, description, amount — checks the rows against the opening and closing balance, and gives you an XLSX file or CSV export. Your first 2 pages a day are free with no signup, and your statement never leaves your browser.",
+  "ctas": [
+    {
+      "label": "Convert a statement",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three steps on this page, no account, nothing uploaded.",
+      "steps": [
+        {
+          "title": "Drop in your statement",
+          "body": "Choose the PDF your bank's website gives you — the file picker takes a drag-and-drop too. The parser runs on your own device, so a multi-page statement reads in place with no upload step to wait for."
+        },
+        {
+          "title": "Let it check the balance",
+          "body": "The tool reads the rows into a table you can edit. Type the opening balance and closing balance printed on the statement — or leave the fields empty and it fills in what it finds — then press Verify balances. If the rows don't walk from the opening balance to the closing one, the check says which side breaks before any number reaches your spreadsheet."
+        },
+        {
+          "title": "Take the table with you",
+          "body": "Download .xlsx for Excel or .csv for anything else. QuickBooks import needs a .qbo file, which paid plans unlock — [the plans page](/pricing/) lists what each includes. Fix a description or drop a stray row with its × button before you export; the exports take the table exactly as it stands."
+        }
+      ]
+    },
+    {
+      "id": "formats",
+      "title": "Excel and QuickBooks, without the cleanup",
+      "body": "Converting a bank statement to Excel means an XLSX file your spreadsheet opens straight away: one header row, dates in one column, descriptions in the next, amounts as real numbers your formulas can use — not text you have to retype. Converting a bank statement to QuickBooks means a QBO file carrying the same verified rows for a Bank Feed import. Every tier gets the same transaction table; only the formats, page allowance and batch size change."
+    },
+    {
+      "id": "privacy",
+      "title": "Your statement stays yours",
+      "body": "Parsing runs entirely in your browser: the file is never uploaded, never stored, and gone when you close the tab — zero storage by design. The server sees only a daily page counter keyed to a hashed value, never your rows. The only data this site can hold is an email you give at sign-in and a payment record held by the payment provider. The [privacy policy](/privacy/) has the full detail."
+    },
+    {
+      "id": "faq",
+      "title": "Questions",
+      "body": "What people ask before they convert."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which banks does the converter work with?",
+      "answer": "It reads the standard table layouts US banks print on their statements — date, description, amount in labeled columns. If your statement comes out with wrong rows, tell us the bank and what the rows should say through the [contact page](/contact/); Pro plans add priority support for layouts that don't parse on the first try."
+    },
+    {
+      "question": "What does the balance check actually catch?",
+      "answer": "Press Verify balances and it compares the parsed rows against the opening balance and the closing balance printed on the statement itself. A row that was dropped, counted twice, or read with a wrong amount breaks that arithmetic, so the check flags it before you export. It won't catch a description spelled oddly — read the descriptions once."
+    },
+    {
+      "question": "How big is one page?",
+      "answer": "One PDF page, not one statement. A monthly statement usually runs one to three pages, so a few statements cover the day's free allowance of 2 pages and a busy month fits a paid plan. The count runs on pages because that is what the parser reads; the conversion itself is identical on every tier."
+    },
+    {
+      "question": "Is this site connected to my bank or to QuickBooks?",
+      "answer": "No. Bank Statement Converter is an independent site run by its owner, with no affiliation to Intuit, QuickBooks or any bank. QuickBooks import is simply a file format the tool can write. The [terms of service](/terms/) state this in full."
+    },
+    {
+      "question": "What if a paid plan doesn't work for my statements?",
+      "answer": "Tell us what went wrong first — most layout problems are fixable, and the [contact page](/contact/) is the fastest route. If the tool genuinely can't do the job you bought it for, the [refund policy](/refund/) explains when a refund applies and how to ask for one."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Bank Statement Converter",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web browser",
+    "description": "Converts PDF bank statements into balance-checked transaction tables and exports XLSX, CSV or QBO files in the browser, with no signup or file storage.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "2 free pages per day, no signup"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Bank Statement Converter",
+  "short_name": "Bank Statement Converter",
+  "description": "Convert PDF bank statements to Excel, CSV or QBO in your browser. No signup, zero storage, balance-checked output. Free pages every day.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f2f6ee",
+  "theme_color": "#f2f6ee",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

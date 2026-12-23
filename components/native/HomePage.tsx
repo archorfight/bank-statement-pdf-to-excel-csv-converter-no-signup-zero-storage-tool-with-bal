@@ -1,0 +1,137 @@
+import { Closing, Faq, HeroTool, Section, inline } from "@/components/Layout";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { uiStringsFor } from "@/lib/ui-strings";
+import StatementConverter from "./StatementConverter";
+import type { Route, SiteConfig } from "@/lib/site-config";
+import type { PageContent } from "@/lib/content";
+
+type PageProps = { route: Route; content: PageContent; config: SiteConfig };
+type SectionT = PageContent["sections"][number];
+
+function Body({ text }: { text: string }) {
+  return (
+    <>
+      {text
+        .split(/\n\n+/)
+        .map((chunk) => chunk.trim())
+        .filter(Boolean)
+        .map((chunk, index) => (
+          <p key={index}>{inline(chunk)}</p>
+        ))}
+    </>
+  );
+}
+
+type Block =
+  | { kind: "duo"; main: SectionT; aside: SectionT }
+  | { kind: "rows"; section: SectionT }
+  | { kind: "faq"; section: SectionT }
+  | { kind: "prose"; section: SectionT };
+
+/**
+ * The page's sections in the array's order, each carried the way its shape
+ * asks. A steps section takes the desk's main column and the prose section
+ * after it becomes its sticky margin note; an items section renders as ruled
+ * ledger rows; the last prose section, when the page has FAQ entries, carries
+ * the questions under its own heading.
+ */
+function sectionBlocks(sections: SectionT[], hasFaq: boolean): Block[] {
+  const blocks: Block[] = [];
+  const isProse = (s: SectionT) => !s.steps?.length && !s.items?.length;
+  for (let i = 0; i < sections.length; i++) {
+    const section = sections[i];
+    if (section.steps?.length) {
+      const next = sections[i + 1];
+      const aside = next && isProse(next) ? next : undefined;
+      if (aside) i++;
+      blocks.push({ kind: "duo", main: section, aside: aside ?? section });
+    } else if (section.items?.length) {
+      blocks.push({ kind: "rows", section });
+    } else if (hasFaq && i === sections.length - 1) {
+      blocks.push({ kind: "faq", section });
+    } else {
+      blocks.push({ kind: "prose", section });
+    }
+  }
+  return blocks;
+}
+
+/**
+ * The home page: the converter itself is the first screen (HeroTool renders the
+ * one headline line and the tool). Below it the desk continues: how it works
+ * as ruled ledger steps with the zero-storage note as a sticky margin note,
+ * the export formats as ruled rows, the questions, and the closing action back
+ * to the tool. Every word comes from content/home.json.
+ */
+export default function HomePage({ content, config }: PageProps) {
+  const strings = uiStringsFor("en");
+  const [primaryCta, secondaryCta] = content.ctas;
+  const primaryLabel = primaryCta?.label ?? "Convert a statement";
+  const blocks = sectionBlocks(content.sections, Boolean(content.faq?.length));
+  return (
+    <>
+      <SiteHeader config={config} skipHref="#tool" />
+      <HeroTool id="tool" title={content.h1} intro={content.heroText}>
+        <StatementConverter strings={strings} />
+      </HeroTool>
+      <main id="main">
+        {blocks.map((block, index) => {
+          if (block.kind === "duo") {
+            return (
+              <div className="ss-container bsc-duo" key={block.main.id ?? index}>
+                <Section id={block.main.id} title={block.main.title} level={2}>
+                  <Body text={block.main.body} />
+                  <ol className="bsc-ledger-steps">
+                    {block.main.steps?.map((step, n) => (
+                      <li key={step.title}>
+                        <span className="bsc-step-no">{n + 1}</span>
+                        <span className="bsc-step-body">
+                          <strong>{step.title}</strong> {inline(step.body)}
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                </Section>
+                <div className="bsc-margin-note">
+                  <Section id={block.aside.id} title={block.aside.title} level={2}>
+                    <Body text={block.aside.body} />
+                  </Section>
+                </div>
+              </div>
+            );
+          }
+          const s = block.section;
+          return (
+            <Section key={s.id ?? index} id={s.id} title={s.title} level={2}>
+              <Body text={s.body} />
+              {block.kind === "rows" && s.items?.length ? (
+                <dl className="bsc-format-rows">
+                  {s.items.map((item) => (
+                    <div className="bsc-format-row" key={item.title}>
+                      <dt>{item.title}</dt>
+                      <dd>{inline(item.body)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : null}
+              {block.kind === "faq" && content.faq?.length ? (
+                <Faq items={content.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
+              ) : null}
+            </Section>
+          );
+        })}
+        <Closing
+          id="convert"
+          title={primaryLabel}
+          line={secondaryCta ? `[${secondaryCta.label}](${secondaryCta.href})` : undefined}
+          action={
+            <a className="ss-primary" href="#tool">
+              {primaryLabel}
+            </a>
+          }
+        />
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}

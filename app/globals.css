@@ -1,0 +1,674 @@
+@import "tailwindcss";
+@import "./frame-theme.css";
+
+/* This site's stylesheet. It is the site's own file: its engineer writes the
+   look here (the :root colour, font, radius and motion values, the base
+   styles, anything else). The geometry is the platform's: app/frame.css
+   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
+   page's lines, the spacing and type scale and the control sizes, and the
+   line above adds its names beside Tailwind's own (p-group, gap-related,
+   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
+   radius utilities after the site's CSS variables (bg-accent → var(--accent),
+   rounded-control → var(--radius-control), …); a variable the site does not
+   define paints nothing. Rename, extend or delete it as the design needs. */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-secondary: var(--secondary);
+  --color-secondary-ink: var(--secondary-ink);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-secondary-line: var(--secondary-line);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-ok-ink: var(--ok-ink);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad-ink: var(--bad-ink);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad-soft: var(--bad-soft);
+  --color-ok-line: var(--ok-line);
+  --color-warn-line: var(--warn-line);
+  --color-bad-line: var(--bad-line);
+
+  --radius-panel: var(--radius);
+  --radius-control: var(--radius-control);
+}
+
+/* --- Bank Statement Converter: the site's own additions (tool classes,
+   chrome details, pricing and legal pages). Geometry stays frame.css's. --- */
+.ss-skip {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  background: var(--surface);
+  color: var(--accent-deep);
+  font-weight: 600;
+  padding: 0.6em 1.1em;
+  border: 2px solid var(--accent);
+  border-radius: 0 0 var(--radius-sm) 0;
+  z-index: 60;
+}
+.ss-skip:focus {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+.ss-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.ss-footer-title {
+  font-size: 0.95rem;
+  margin: 0 0 0.5em;
+}
+.ss-footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  font-size: 0.92rem;
+}
+.ss-footer-group {
+  min-width: 0;
+}
+/* the converter's own classes */
+.bsc-root {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.bsc-input {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.bsc-drop-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.bsc-file-name {
+  font-size: 0.92rem;
+  color: var(--accent-deep);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.bsc-drop-title {
+  font-size: 1rem;
+  color: var(--text-soft);
+  margin: 0;
+}
+.bsc-summary {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0;
+}
+.bsc-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 0.9rem;
+}
+.bsc-exports {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.bsc-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--amber-bg);
+  color: #6d4d0e;
+  border-radius: 999px;
+  padding: 0.12em 0.55em;
+  vertical-align: middle;
+}
+.bsc-balance {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.bsc-row-del {
+  min-height: 36px;
+  min-width: 36px;
+  padding: 0.25em 0.5em;
+}
+.bsc-cell-amount {
+  text-align: right;
+}
+.bsc-steps {
+  margin: 0.6em 0 0;
+  padding-left: 1.4em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+}
+.capability-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+/* quiet shared states */
+.ss-ghost {
+  background: var(--surface);
+  border: 1.5px solid #7fa490;
+  color: var(--accent-deep);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  padding: 0.45em 0.9em;
+  min-height: 40px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.ss-ghost:hover {
+  border-color: var(--accent);
+  background: #f4f9f5;
+}
+.ss-ghost:active {
+  background: #e3efe7;
+}
+.ss-hint {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  margin: 0.35em 0;
+}
+.ss-warn-text {
+  color: var(--amber);
+  font-weight: 600;
+}
+.ss-notice {
+  background: var(--amber-bg);
+  border: 1px solid #e2cf9f;
+  border-radius: var(--radius-sm);
+  padding: 0.75em 1em;
+  font-size: 0.95rem;
+  color: #4c3a10;
+}
+.ss-notice p {
+  margin: 0;
+}
+.ss-error {
+  background: #fbeae6;
+  border: 1px solid #e0b0a2;
+  border-radius: var(--radius-sm);
+  padding: 0.75em 1em;
+  font-size: 0.95rem;
+  color: #702c17;
+}
+.ss-error p {
+  margin: 0 0 0.3em;
+}
+.ss-tool-empty {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  margin: 0;
+}
+.ss-smallprint {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+.ss-balance-strip.warn {
+  background: var(--amber-bg);
+  color: #6d4d0e;
+}
+/* pricing page — billing toggle, plan cards, comparison table */
+.bsc-plans {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.bsc-billing-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+.bsc-plans-intro {
+  margin: 0;
+}
+.bsc-billing {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+}
+.bsc-billing button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.45em 1.1em;
+  min-height: 40px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+}
+.bsc-billing button:hover {
+  color: var(--accent-deep);
+}
+.bsc-billing button.is-on {
+  background: var(--accent);
+  color: #ffffff;
+}
+.bsc-billing button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.bsc-save {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--amber-bg);
+  color: #6d4d0e;
+  border-radius: 999px;
+  padding: 0.12em 0.55em;
+}
+.bsc-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+.bsc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.15rem 1.15rem;
+}
+.bsc-card .bsc-view {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  flex: 1;
+}
+.bsc-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.bsc-recommended {
+  border: 2px solid var(--accent);
+}
+.bsc-badge {
+  align-self: flex-start;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.18em 0.75em;
+  margin-bottom: -0.35rem;
+}
+.bsc-price {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+}
+.bsc-price-num {
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--accent-deep);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.bsc-price-per {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+.bsc-billed {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+.bsc-card-body {
+  font-size: 0.95rem;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+.bsc-card-body p {
+  margin: 0;
+}
+.bsc-card-body a {
+  color: var(--accent-deep);
+  font-weight: 600;
+}
+.bsc-soon {
+  margin: auto 0 0;
+  padding-top: 0.7rem;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+.bsc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.bsc-table th,
+.bsc-table td {
+  text-align: left;
+  padding: 0.65em 0.9em;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.bsc-table thead th {
+  font-weight: 700;
+  border-bottom: 2px solid var(--line);
+}
+.bsc-table tbody th {
+  font-weight: 600;
+}
+.bsc-table thead th:nth-child(3),
+.bsc-table tbody td:nth-child(3) {
+  background: #f4f9f5;
+}
+@media (max-width: 1100px) {
+  .bsc-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .bsc-cards {
+    grid-template-columns: 1fr;
+  }
+  .bsc-billing-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--background);
+    padding: 0.5rem 0;
+  }
+}
+/* contact page — form beside the guidance aside */
+.bsc-contact-row {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 2rem;
+  align-items: start;
+}
+.bsc-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.bsc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.bsc-field label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.bsc-field input,
+.bsc-field textarea {
+  font: inherit;
+  width: 100%;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.55em 0.8em;
+  min-height: 44px;
+}
+.bsc-field textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+.bsc-field input:focus-visible,
+.bsc-field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+.bsc-contact-send {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+.bsc-status {
+  min-height: 1.2em;
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.bsc-status-sent {
+  color: var(--ok);
+}
+.bsc-status-error {
+  color: var(--bad);
+}
+.bsc-status-rate {
+  color: var(--warn);
+}
+.bsc-contact-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.bsc-guidance-group h2 {
+  margin: 0 0 0.4em;
+  font-size: 1.15rem;
+}
+.bsc-guidance-group > p {
+  margin: 0 0 0.75em;
+  color: var(--text-soft);
+}
+.bsc-guidance {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.bsc-guidance h3 {
+  margin: 0 0 0.15em;
+  font-size: 1rem;
+}
+.bsc-guidance p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-soft);
+}
+@media (max-width: 900px) {
+  .bsc-contact-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- home below the tool: the desk row, ledger steps and ruled format rows --- */
+.bsc-duo {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 2.25rem;
+  align-items: start;
+}
+.bsc-margin-note {
+  position: sticky;
+  top: 5.5rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.35rem 1.4rem 1.15rem;
+}
+.bsc-ledger-steps {
+  list-style: none;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.bsc-ledger-steps li {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  column-gap: 1rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--line);
+}
+.bsc-ledger-steps li:first-child {
+  border-top: 0;
+  padding-top: 0.15rem;
+}
+.bsc-ledger-steps li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.bsc-step-no {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--text-soft);
+  text-align: right;
+}
+.bsc-step-body {
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+.bsc-step-body strong {
+  display: block;
+  margin-bottom: 0.2em;
+  color: var(--text);
+}
+.bsc-format-rows {
+  margin: 1.15rem 0 0;
+}
+.bsc-format-row {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  column-gap: 1.25rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+  align-items: baseline;
+}
+.bsc-format-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.bsc-format-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.bsc-format-row dt {
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-deep);
+  letter-spacing: 0.02em;
+}
+.bsc-format-row dd {
+  margin: 0;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+@media (max-width: 900px) {
+  .bsc-duo {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+  .bsc-margin-note {
+    position: static;
+  }
+}
+@media (max-width: 640px) {
+  .bsc-format-row {
+    grid-template-columns: 1fr;
+    row-gap: 0.15rem;
+  }
+  .bsc-format-row dt {
+    text-align: left;
+  }
+}
+
+/* drop zone — marching rule (reference #032 ported onto the ledger palette) */
+.ss-drop {
+  position: relative;
+  overflow: hidden;
+}
+.bsc-dash {
+  position: absolute;
+  inset: 3px;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  pointer-events: none;
+}
+.bsc-dash rect {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #5e8f74;
+  stroke-width: 2;
+  stroke-dasharray: 9 7;
+}
+.bsc-drop-wrap:hover .bsc-dash rect,
+.ss-drop[data-over] .bsc-dash rect {
+  stroke: var(--accent);
+  animation: bsc-march 0.9s linear infinite;
+}
+@keyframes bsc-march {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bsc-dash rect {
+    animation: none;
+  }
+}
+
+/* parse progress — the bar fills page by page */
+.bsc-bar {
+  height: 8px;
+  max-width: 26rem;
+  margin-top: 0.55rem;
+  border-radius: 999px;
+  background: var(--surface-alt, #e6eee8);
+  overflow: hidden;
+}
+.bsc-bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transition: transform 0.25s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bsc-bar span {
+    transition: none;
+  }
+}
