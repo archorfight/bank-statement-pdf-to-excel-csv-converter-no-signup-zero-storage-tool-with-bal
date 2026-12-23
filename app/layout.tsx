@@ -7,6 +7,7 @@
 // every look.
 import "./frame.css";
 import "./globals.css";
+import AnalyticsTags from "@/components/AnalyticsTags";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -14,5 +15,12 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  // The owner's analytics tags: a client component that renders nothing and
+  // appends each configured vendor tag to <head> on a production build only.
+  return (
+    <>
+      {children}
+      <AnalyticsTags />
+    </>
+  );
 }
