@@ -1,54 +1,127 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// Every word the site's own code writes for a visitor: the converter's
+// labels, states and errors, the chrome's few words, and the contact and
+// pricing controls. Pages pass uiStringsFor(language) to client tools as
+// props; a client component never writes a visitor-facing literal and never
+// imports lib/site-config.
 
-/** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
+  // chrome
+  skipToContent: "Skip to the converter",
+  menuLabel: "Menu",
+
+  // converter — input
+  toolLabel: "Bank statement converter",
+  fileChoose: "Choose PDF",
+  fileChange: "Replace PDF",
+  dropHint: "Parsed on this device — the file never leaves your browser.",
+  obLabel: "Opening balance",
+  cbLabel: "Closing balance",
+  obPlaceholder: "1250.00",
+  cbPlaceholder: "2180.25",
+  parseReady: "Verify balances",
+  parseNotReady: "Add a statement PDF",
+  parseWorking: "Reading the statement…",
+  parseHint: "Choose your PDF above, then press Verify balances. The balances come pre-filled from the sample — type your statement's figures over them.",
+  reset: "Start over",
+
+  // converter — working & result
+  idleHint: "Choose a PDF statement, then press Verify balances. Parsing runs in your browser; nothing is uploaded.",
+  workingPage: "Reading page {page} of {total}…",
+  rowsFound: "{count} transactions parsed from {name}",
+  rowsFoundPages: "{pages} pages",
+  noRowsTitle: "No transaction rows recognised",
+  noRowsHint: "The PDF opened and its text was read, but no lines matched the date, description and amount shape a statement prints under its transaction table. A scanned paper statement has no text layer to read — try the text PDF from your bank's website, or tell us the bank through the contact page and we'll look at the layout.",
+  autoDetected: "Read from the statement: opening {ob}, closing {cb}.",
+  verifyHint: "Enter the opening and closing balances printed on the statement to run the balance check.",
+  verifiedTitle: "Balances match",
+  verifiedLine: "Opening {ob} + rows {sum} = closing {cb}.",
+  failedTitle: "Balance check failed",
+  failedLine: "The rows add to {implied} — {ob} opening + {sum} in rows — but the closing balance entered is {cb}: a difference of {diff}.",
+  failedHint: "Fix the amounts in the table below, or correct the opening and closing balances, then export.",
+  addRow: "Add a row",
+  removeRow: "Remove row",
+  dateHeader: "Date",
+  descHeader: "Description",
+  amountHeader: "Amount",
+  balanceHeader: "Running balance",
+
+  // converter — export
+  exportCsv: "Export CSV",
+  exportXlsx: "Export XLSX",
+  exportQbo: "Export QBO",
+  exportQboTag: "Plus",
+  quotaNote: "Free pages today: {remaining} of {limit} left",
+  quotaPlanNote: "{plan}: {remaining} of {limit} pages left",
+  quotaFallback: "The page counter is unreachable right now, so this export was not counted against the free daily pages.",
+  limitTitle: "Free covers {free} pages a day — this statement has {pages}",
+  limitWorkaround: "Your export still covered the first {covered} pages; the rest is one Plus run away.",
+  qboTitle: "QuickBooks export comes with Plus",
+  qboB1: "QBO files QuickBooks imports straight away, built from these verified rows",
+  qboB2: "120 pages a month, every export format, batches of up to 5 statements",
+  qboB3: "The 14-day trial needs no card, and it can be cancelled anytime",
+  qboWorkaround: "Your CSV and XLSX exports stay free — QBO is the one paid format.",
+  resultTitle: "One month of statements, one run",
+  resultB1: "Plus covers 120 pages a month — statements in, QBO out, no daily cap",
+  resultB2: "Batches of up to 5 statements and QuickBooks-ready QBO files",
+  resultB3: "Your first 14 days are free, and no card is needed to start",
+  sellPending: "QuickBooks export unlocks with Plus once sign-in and checkout are connected. Your CSV and XLSX exports stay free meanwhile.",
+  exportError: "The export failed before a file was written. Your rows are still here — try again.",
+  retry: "Try again",
+
+  // converter — file errors
+  invalidType: "{name} is not a PDF. Choose a PDF statement from your bank.",
+  tooBig: "That file is over {limit}. Statements are usually far smaller — check you picked the right file.",
+  unreadable: "That file could not be read as a PDF.",
+  unreadableHint: "The download may have been cut short. Save the statement again from your bank and try once more.",
+  passwordHint: "This PDF is password-protected. Remove the password (printing to a new PDF works) and try again.",
+
+  // contact form
+  nameLabel: "Your name",
+  emailLabel: "Your email",
+  messageLabel: "Your message",
+  messagePlaceholder: "The bank, the statement period, and what came out wrong…",
+  sendLabel: "Send message",
+  sendingLabel: "Sending…",
+  sentLabel: "Message sent. A reply usually comes within two working days.",
+  sendError: "The message did not reach us — your text is still here, try again.",
+  sendRateLimited: "Too many messages from this address just now — try again later.",
+  replyNote: "Your email address is used only to reply to you.",
+
+  // pricing
+  billingMonthly: "Monthly",
+  billingAnnual: "Annual",
+  saveBadge: "save 17%",
+  comingSoon: "Checkout opens soon",
+  bestValue: "Best value",
+  pricePerMonth: "/mo",
+  priceOnce: "once",
+  priceFree: "$0",
+  billedYearly: "billed {amount} yearly",
+};
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+const translations: Record<string, Partial<UiStrings>> = {};
 
-/** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {
   const code = (language || "").trim().toLowerCase();
   const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
+  return { ...primary, ...own };
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
+  return template.replace(/\{(\w+)\}/g, (match, key: string) => (key in values ? String(values[key]) : match));
 }
 
-/** A number as this language writes it (1,234.5 or 1.234,5). */
 export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
   return new Intl.NumberFormat(language || "en", options).format(value);
 }
 
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
 export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+  return new Intl.NumberFormat(language || "en", {
+    style: "currency",
+    currency,
+    minimumFractionDigits: amount % 1 === 0 ? 0 : 2,
+  }).format(amount);
 }

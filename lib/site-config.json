@@ -220,6 +220,10 @@
   {
     "label": "Pricing",
     "href": "/pricing/"
+  },
+  {
+    "label": "Contact",
+    "href": "/contact/"
   }
 ],
   "navGroups": [],
@@ -694,7 +698,7 @@
           "file": {
             "name": "sample-statement.pdf",
             "mimeType": "application/pdf",
-            "base64": "JVBERi0xLjQKMSAwIG9iag=="
+            "base64": "JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZy9QYWdlcyAyIDAgUj4+ZW5kb2JqCjIgMCBvYmo8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50IDE+PmVuZG9iagozIDAgb2JqPDwvVHlwZS9QYWdlL1BhcmVudCAyIDAgUi9NZWRpYUJveFswIDAgNjEyIDc5Ml0vQ29udGVudHMgNCAwIFIvUmVzb3VyY2VzPDwvRm9udDw8L0YxIDUgMCBSPj4+Pj4+ZW5kb2JqCjQgMCBvYmo8PC9MZW5ndGggMjgwPj5zdHJlYW0KQlQgL0YxIDExIFRmIDE2IFRMIDQwIDc2MCBUZAooTUFZIDIwMjYpIFRqClQqCihPcGVuaW5nIEJhbGFuY2UgJDEsMjUwLjAwKSBUagpUKgooMDUvMDMgIERlcG9zaXQgIENsaWVudCBwYXltZW50ICArMSwwMzAuMjUgIDIsMjgwLjI1KSBUagpUKgooMDUvMTIgIFdpdGhkcmF3YWwgIE9mZmljZSByZW50ICAtMTUwLjAwICAyLDEzMC4yNSkgVGoKVCoKKDA1LzIxICBEZXBvc2l0ICBSZWZ1bmQgICs1MC4wMCAgMiwxODAuMjUpIFRqClQqCihDbG9zaW5nIEJhbGFuY2UgJDIsMTgwLjI1KSBUagpFVAplbmRzdHJlYW1lbmRvYmoKNSAwIG9iajw8L1R5cGUvRm9udC9TdWJ0eXBlL1R5cGUxL0Jhc2VGb250L0hlbHZldGljYT4+ZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDUyIDAwMDAwIG4gCjAwMDAwMDAxMDEgMDAwMDAgbiAKMDAwMDAwMDIxMSAwMDAwMCBuIAowMDAwMDAwNTM3IDAwMDAwIG4gCnRyYWlsZXI8PC9TaXplIDYvUm9vdCAxIDAgUj4+CnN0YXJ0eHJlZgo1OTgKJSVFT0YK"
           }
         },
         "steps": [
@@ -725,7 +729,7 @@
           "file": {
             "name": "sample-statement.pdf",
             "mimeType": "application/pdf",
-            "base64": "JVBERi0xLjQKMSAwIG9iag=="
+            "base64": "JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZy9QYWdlcyAyIDAgUj4+ZW5kb2JqCjIgMCBvYmo8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50IDE+PmVuZG9iagozIDAgb2JqPDwvVHlwZS9QYWdlL1BhcmVudCAyIDAgUi9NZWRpYUJveFswIDAgNjEyIDc5Ml0vQ29udGVudHMgNCAwIFIvUmVzb3VyY2VzPDwvRm9udDw8L0YxIDUgMCBSPj4+Pj4+ZW5kb2JqCjQgMCBvYmo8PC9MZW5ndGggMjgwPj5zdHJlYW0KQlQgL0YxIDExIFRmIDE2IFRMIDQwIDc2MCBUZAooTUFZIDIwMjYpIFRqClQqCihPcGVuaW5nIEJhbGFuY2UgJDEsMjUwLjAwKSBUagpUKgooMDUvMDMgIERlcG9zaXQgIENsaWVudCBwYXltZW50ICArMSwwMzAuMjUgIDIsMjgwLjI1KSBUagpUKgooMDUvMTIgIFdpdGhkcmF3YWwgIE9mZmljZSByZW50ICAtMTUwLjAwICAyLDEzMC4yNSkgVGoKVCoKKDA1LzIxICBEZXBvc2l0ICBSZWZ1bmQgICs1MC4wMCAgMiwxODAuMjUpIFRqClQqCihDbG9zaW5nIEJhbGFuY2UgJDIsMTgwLjI1KSBUagpFVAplbmRzdHJlYW1lbmRvYmoKNSAwIG9iajw8L1R5cGUvRm9udC9TdWJ0eXBlL1R5cGUxL0Jhc2VGb250L0hlbHZldGljYT4+ZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDUyIDAwMDAwIG4gCjAwMDAwMDAxMDEgMDAwMDAgbiAKMDAwMDAwMDIxMSAwMDAwMCBuIAowMDAwMDAwNTM3IDAwMDAwIG4gCnRyYWlsZXI8PC9TaXplIDYvUm9vdCAxIDAgUj4+CnN0YXJ0eHJlZgo1OTgKJSVFT0YK"
           }
         },
         "expectedState": "error"
@@ -891,7 +895,7 @@
         "href": "/privacy/"
       },
       {
-        "label": "Cookie Notice",
+        "label": "Cookie Policy",
         "href": "/cookies/"
       }
     ]

@@ -1,7 +1,7 @@
 {
   "title": "Bank Statement Converter – PDF to Excel & CSV, Free, No Signup",
   "description": "Turn a PDF bank statement into a checked, import-ready table. Runs in your browser, nothing stored, 2 free pages a day, no signup. Export XLSX, CSV or QBO.",
-  "h1": "Bank Statement PDF to Excel/CSV Converter",
+  "h1": "Bank Statement Converter: PDF to Excel & CSV",
   "heroText": "Drop in a PDF bank statement and this bank statement converter reads it into a clean transaction table — date, description, amount — checks the rows against the opening and closing balance, and gives you an XLSX file or CSV export. Your first 2 pages a day are free with no signup, and your statement never leaves your browser.",
   "ctas": [
     {
