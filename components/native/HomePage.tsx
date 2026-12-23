@@ -63,7 +63,7 @@ function sectionBlocks(sections: SectionT[], hasFaq: boolean): Block[] {
  * the export formats as ruled rows, the questions, and the closing action back
  * to the tool. Every word comes from content/home.json.
  */
-export default function HomePage({ content, config }: PageProps) {
+export default function HomePage({ route, content, config }: PageProps) {
   const strings = uiStringsFor("en");
   const [primaryCta, secondaryCta] = content.ctas;
   const primaryLabel = primaryCta?.label ?? "Convert a statement";
@@ -115,7 +115,14 @@ export default function HomePage({ content, config }: PageProps) {
                 </dl>
               ) : null}
               {block.kind === "faq" && content.faq?.length ? (
-                <Faq items={content.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
+                <>
+                  <Faq items={content.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))} />
+                  {route.lastModified ? (
+                    <p className="ss-smallprint">
+                      Last updated <time dateTime={route.lastModified}>{route.lastModified}</time>.
+                    </p>
+                  ) : null}
+                </>
               ) : null}
             </Section>
           );

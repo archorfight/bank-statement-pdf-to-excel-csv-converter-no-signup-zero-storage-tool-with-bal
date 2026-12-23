@@ -71,6 +71,18 @@
     {
       "question": "What if a paid plan doesn't work for my statements?",
       "answer": "Tell us what went wrong first — most layout problems are fixable, and the [contact page](/contact/) is the fastest route. If the tool genuinely can't do the job you bought it for, the [refund policy](/refund/) explains when a refund applies and how to ask for one."
+    },
+    {
+      "question": "How do I convert a bank statement PDF to Excel (XLSX)?",
+      "answer": "Drop the PDF into the converter at the top of this page — no signup, and your first 2 pages a day are free. The parser runs entirely in your browser, so the file is never uploaded. It reads the rows into a table; check them against the statement's opening and closing balance, then take the .xlsx download. You get one header row, dates in one column, descriptions in the next, and amounts as real numbers your formulas can use."
+    },
+    {
+      "question": "How do I export a bank statement to CSV?",
+      "answer": "Convert the statement the same way — drop in the PDF, fix any row that needs it, press Verify balances — then take the .csv download instead of the Excel one. The CSV export is available on every tier and takes the checked table exactly as it stands: one header row with plain date, description and amount values that any spreadsheet or import tool opens."
+    },
+    {
+      "question": "How do I get a QuickBooks-ready QBO file from a bank statement?",
+      "answer": "Convert the PDF to a balance-checked table first, then choose the .qbo download. A QBO file carries those same verified rows in the format a QuickBooks Bank Feed import expects. QBO export is unlocked on the paid plans — [the plans page](/pricing/) lists what each includes — while the transaction table itself is identical on every tier."
     }
   ],
   "schema": {
