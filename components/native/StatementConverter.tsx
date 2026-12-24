@@ -553,13 +553,13 @@ export default function StatementConverter({
             <>
               <div className="bsc-actions-row">
                 <div className="bsc-exports">
-                  <button type="button" className="ss-secondary" onClick={() => void doExport("csv")}>
+                  <button type="button" className="ss-secondary" data-shipsite-export="csv" onClick={() => void doExport("csv")}>
                     {s.exportCsv}
                   </button>
-                  <button type="button" className="ss-secondary" onClick={() => void doExport("xlsx")}>
+                  <button type="button" className="ss-secondary" data-shipsite-export="xlsx" onClick={() => void doExport("xlsx")}>
                     {s.exportXlsx}
                   </button>
-                  <button type="button" className="ss-secondary" onClick={() => void handleQbo()}>
+                  <button type="button" className="ss-secondary" data-shipsite-export="qbo" onClick={() => void handleQbo()}>
                     {s.exportQbo} <span className="bsc-tag">{s.exportQboTag}</span>
                   </button>
                 </div>

@@ -420,6 +420,8 @@
 .bsc-table thead th {
   font-weight: 700;
   border-bottom: 2px solid var(--line);
+  /* Keep plan names on one line on narrow phones; the table scrolls. */
+  min-width: 6.5rem;
 }
 .bsc-table tbody th {
   font-weight: 600;
@@ -550,6 +552,24 @@
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: 2.25rem;
   align-items: start;
+}
+/* The wrapper holds Sections that each run their own lines grid inside a duo
+   column; confine the wrapper to the feature line (the edge every other block
+   starts on) and let each Section's container fill its column, so the duo's
+   text lands on the page's shared edge instead of one gutter further in. */
+/* A container sitting directly on main's lines grid is a lines child: it fills
+   its feature track (frame.css does the same for .ss-lines > .ss-container).
+   The generic .ss-container inline-size min() then resolves against the track,
+   not the area, and the duo's text lands on the page's shared edge. */
+main > .ss-container.bsc-duo { grid-column: feature; inline-size: auto; margin-inline: 0; }
+.bsc-duo > .ss-section,
+.bsc-duo > .bsc-margin-note > .ss-section {
+  display: block;
+}
+.bsc-duo > .ss-section > .ss-container,
+.bsc-duo > .bsc-margin-note > .ss-section > .ss-container {
+  inline-size: 100%;
+  margin-inline: 0;
 }
 .bsc-margin-note {
   position: sticky;

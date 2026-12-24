@@ -70,7 +70,7 @@ export default function HomePage({ route, content, config }: PageProps) {
   const blocks = sectionBlocks(content.sections, Boolean(content.faq?.length));
   return (
     <>
-      <SiteHeader config={config} skipHref="#tool" />
+      <SiteHeader config={config} />
       <HeroTool id="tool" title={content.h1} intro={content.heroText}>
         <StatementConverter strings={strings} />
       </HeroTool>

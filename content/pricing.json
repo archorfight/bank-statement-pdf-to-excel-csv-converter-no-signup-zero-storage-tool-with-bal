@@ -54,7 +54,8 @@
               "Pages",
               "2 per day",
               "120 a month",
-              "400 a month"
+              "400 a month",
+              "60 once"
             ],
             "status": "working",
             "recordKey": "limit-pages",
@@ -65,7 +66,8 @@
               "Files per batch",
               "1",
               "5",
-              "25"
+              "25",
+              "5"
             ],
             "status": "working",
             "recordKey": "limit-batch",
@@ -74,6 +76,7 @@
           {
             "cells": [
               "XLSX and CSV export",
+              "Yes",
               "Yes",
               "Yes",
               "Yes"
@@ -87,6 +90,7 @@
               "QuickBooks (QBO) export",
               "No",
               "Yes",
+              "Yes",
               "Yes"
             ],
             "status": "working",
@@ -98,7 +102,8 @@
               "Priority layout support",
               "No",
               "No",
-              "Yes"
+              "Yes",
+              "No"
             ],
             "status": "working",
             "recordKey": "limit-priority",
@@ -109,7 +114,8 @@
               "Pages expire",
               "Daily reset",
               "Monthly reset",
-              "Monthly reset"
+              "Monthly reset",
+              "Never, until spent"
             ],
             "status": "working",
             "recordKey": "limit-expiry",

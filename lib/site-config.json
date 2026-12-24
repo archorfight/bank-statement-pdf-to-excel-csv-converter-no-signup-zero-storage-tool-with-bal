@@ -928,6 +928,7 @@
     }
   ],
   "footerNote": "Bank Statement Converter is an independent tool and is not affiliated with any bank or with QuickBooks. Conversion is a best-effort parse — always review your figures before importing.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -936,7 +937,6 @@
       "payment_platform"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-CW8VHHD9JG"
   },

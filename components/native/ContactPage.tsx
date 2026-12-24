@@ -40,6 +40,11 @@ export default function ContactPage({ route, content, config }: PageProps) {
               ))}
             </div>
           </div>
+          {route.lastModified ? (
+            <p className="ss-smallprint">
+              Last updated <time dateTime={route.lastModified}>{route.lastModified}</time>.
+            </p>
+          ) : null}
         </Section>
       </main>
       <SiteFooter config={config} />
