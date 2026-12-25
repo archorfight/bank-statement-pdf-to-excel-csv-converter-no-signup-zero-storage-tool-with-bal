@@ -23,7 +23,7 @@
       "steps": [
         {
           "title": "Drop in your statement",
-          "body": "Choose the PDF your bank's website gives you — the file picker takes a drag-and-drop too. The parser runs on your own device, so a multi-page statement reads in place, no upload step."
+          "body": "Choose the PDF your bank's website gives you — the file picker takes a drag-and-drop too. Parsing happens locally in your browser, so the PDF is never sent to or stored on a server, and closing the tab discards everything — a multi-page statement reads in place, no upload step."
         },
         {
           "title": "Let it check the balance",

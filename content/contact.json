@@ -24,7 +24,7 @@
         },
         {
           "title": "A privacy or deletion request",
-          "body": "Say which data you're asking about. Account data is deleted on request; statements themselves were never uploaded, so there is nothing of yours to delete there."
+          "body": "Say which data you're asking about. Account data is deleted on request. Parsing happens locally in your browser, so the PDF is never sent to or stored on a server, and closing the tab discards everything — there is nothing of yours to delete there."
         }
       ]
     },
