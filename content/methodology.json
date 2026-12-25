@@ -13,43 +13,39 @@
   "sections": [
     {
       "id": "pipeline",
-      "title": "What happens to your PDF, step by step",
-      "body": "From the moment you drop a statement into the page to the moment you download a file, nothing leaves your browser. There is no signup, no account, and no server waiting to receive your statement — the conversion pipeline runs locally, and the file is never uploaded or stored anywhere. Zero storage is not a policy applied after the fact; it's a consequence of where the work happens.\n\nThe flow is short: you choose a PDF, the parser reads it in your browser and reconstructs the transaction table — dates, descriptions, amounts, and the balance column where the statement prints one — then the balance check runs against the figures printed on the statement itself, and you export whichever format you need. If you close the tab halfway through, the statement is gone with it. Nothing to delete, nothing retained.",
+      "title": "Why the check uses the balances printed on the statement",
+      "body": "The parser verifies its table against two figures the bank itself printed on the statement: the opening balance and the closing balance. Those numbers come from the bank's own accounting at the moment the statement was issued, so they exist independently of anything the converter computes. Checking against them tests the table against the bank's arithmetic, not against itself: a table that merely summed consistently could still be missing rows and never know it, while a table that lands on the printed closing balance has agreed with arithmetic the bank already published.\n\nConverted statement accuracy, in other words, is measured here rather than asserted — and you can find both figures on the PDF without any tool. If the tool's verified figures disagree with the ones printed on your statement, the parser read the wrong balance line: compare the figures it shows against the paper statement and re-check that file before exporting anything.",
       "items": [
         {
-          "title": "1. Open the page, choose the file",
-          "body": "No form to fill in first. The upload control is on the first screen of [the converter](/), and the free daily pages work without an account."
+          "title": "The yardstick is the bank's, not the tool's",
+          "body": "A self-consistency check — does the table sum to itself? — would pass a table missing three rows as happily as a complete one. The printed opening and closing balances are an external reference the converter did not produce, and that is what makes a pass mean something."
         },
         {
-          "title": "2. The parser reads the statement locally",
-          "body": "Layout rules for the banks the parser recognises identify where the transaction table starts, how columns are ordered, and how debits and credits are marked — in your browser, the PDF never sent to a server."
+          "title": "Where to find the figures on your PDF",
+          "body": "The opening balance is usually printed above the first transaction row — in a summary box, or on the line the table starts under. The closing balance sits at the end of the table, often labelled **Closing balance** or **Ending balance**; many banks repeat it as the next statement's opening line."
         },
         {
-          "title": "3. The balance check runs",
-          "body": "The parsed table is summed and compared against the opening and closing balances printed on the statement. The result is shown before you export — details in the next section."
-        },
-        {
-          "title": "4. You export",
-          "body": "XLSX, CSV or QBO, once the check has passed. The download is generated from the table already in your browser."
+          "title": "No account, no signup, no upload",
+          "body": "The balance check runs entirely in your browser against the file you chose. Nothing is uploaded, nothing is stored, and closing the tab leaves nothing behind."
         }
       ]
     },
     {
       "id": "balance-check",
-      "title": "The balance check: how the table is verified",
-      "body": "After parsing, the converter reads the transaction table it just built and checks it against the two figures every bank prints on a statement: the opening balance and the closing balance. The arithmetic is simple and unforgiving:\n\n**opening balance + every transaction row = closing balance**\n\nDebits subtract, credits add, each row carries the running total forward, and the last row must land exactly on the closing balance the bank printed. If it does, the parsed table reconciles with the statement. The tool shows the verified opening and closing figures alongside the result, so you can compare them against the paper statement at a glance rather than taking the check on faith.",
+      "title": "What a passed check proves, and the three common failure modes",
+      "body": "Before you export, the balance check bank statement conversion runs shows a short report: the running sum of the parsed table, the printed opening and closing figures it was checked against, and a pass or fail. A pass means the sum of every parsed row lands exactly on the printed closing balance — the table is complete and every amount was read as printed. A fail names the gap between where the running sum ended and the printed closing balance.\n\nWhat a pass does not prove matters as much as what it does. It is evidence — computed against figures the bank printed — that the parsed table reconciles with the statement; it is not a promise that the parser can read every layout, and a statement it cannot read reliably is flagged rather than exported. The boundaries of the check are the subject of the sections below. If you want to verify a converted bank statement end to end before trusting your own export, [the step-by-step guide](/how-to-convert-pdf-bank-statement/) walks one statement through the whole check.\n\nWhen the check fails, the gap points at the cause. Three failure modes account for nearly every failed check, and each leaves its own signature:",
       "items": [
         {
-          "title": "What the statement says",
-          "body": "A typical monthly statement prints: **Opening balance $4,182.60**, four transactions, **Closing balance $4,210.00**."
+          "title": "A dropped row",
+          "body": "The running sum ends short of the printed closing balance, and the shortfall equals the missing amount. If the converter reports a $220.00 shortfall, a $220.00 row was skipped."
         },
         {
-          "title": "What the parser produces",
-          "body": "A four-row table: $38.45 debit; $1,250.00 credit; $220.00 debit; $964.15 debit. Running forward from the printed opening figure: − 38.45 → 4,144.15; + 1,250.00 → 5,394.15; − 220.00 → 5,174.15; − 964.15 → **4,210.00**."
+          "title": "A duplicated row",
+          "body": "The running sum overshoots the closing balance, and the overshoot equals the duplicated amount — the same row was read twice."
         },
         {
-          "title": "What the check reports",
-          "body": "The running sum lands exactly on the printed closing balance, so the table passes: the parsed table reconciles with the statement. Because the check compares against the figures the bank printed, a pass means the table matches the statement — not just that it matched itself."
+          "title": "A misread row",
+          "body": "The sum misses the closing balance by an amount that matches no single row: one amount was read with a wrong digit or a swapped sign."
         }
       ]
     },

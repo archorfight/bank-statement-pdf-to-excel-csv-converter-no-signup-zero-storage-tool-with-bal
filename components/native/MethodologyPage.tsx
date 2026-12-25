@@ -58,13 +58,18 @@ function rich(text: string): ReactNode {
  * parsed table, where accuracy is not guaranteed, and how to check a converted
  * file yourself. Copy renders as content/methodology.json freezes it.
  */
-export default function MethodologyPage({ content, config }: PageProps) {
+export default function MethodologyPage({ route, content, config }: PageProps) {
   const cta = content.ctas?.find((item) => item.primary) ?? content.ctas?.[0];
   return (
     <>
       <SiteHeader config={config} />
       <main id="main">
         <Section id="methodology-top" title={content.h1} level={1} lead={content.heroText} className="ss-doc-head">
+          {route.lastModified ? (
+            <p className="ss-smallprint">
+              Last updated <time dateTime={route.lastModified}>{route.lastModified}</time>.
+            </p>
+          ) : null}
           {cta ? (
             <p>
               <a className="ss-primary" href={cta.href}>
@@ -92,7 +97,10 @@ export default function MethodologyPage({ content, config }: PageProps) {
           <a href="/how-to-convert-pdf-bank-statement/">
             How to convert a PDF bank statement to Excel
           </a>{" "}
-          — the step-by-step walkthrough of the converter described on this page.
+          — the step-by-step walkthrough of the converter described on this page. Finished reading?{" "}
+          <a href="/">Open the converter</a> — the whole conversion runs in your browser, and it
+          prefills the balance check with the opening and closing figures it reads off your
+          statement.
         </p>
       </main>
       <SiteFooter config={config} />
