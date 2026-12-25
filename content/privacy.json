@@ -13,7 +13,7 @@
     {
       "id": "processors",
       "title": "Processors",
-      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings); the site's sign-in provider handles Account email; the hosted payment provider handles Payment details. No other party receives it."
+      "body": "Who processes this data: the first category in Data Categories never leaves the visitor's own browser; the site's sign-in provider handles Account email; the hosted payment provider handles Payment details. No other party receives it."
     },
     {
       "id": "retention",

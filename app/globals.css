@@ -562,6 +562,13 @@
    The generic .ss-container inline-size min() then resolves against the track,
    not the area, and the duo's text lands on the page's shared edge. */
 main > .ss-container.bsc-duo { grid-column: feature; inline-size: auto; margin-inline: 0; }
+/* One rhythm between the blocks on main's level: the duo's own sections carry
+   no section padding of their own, so the gaps across the wrapper land on the
+   one token every other same-level section pair uses. */
+main > .bsc-duo > .ss-section,
+main > .bsc-duo > .bsc-margin-note > .ss-section {
+  padding-block: 0;
+}
 .bsc-duo > .ss-section,
 .bsc-duo > .bsc-margin-note > .ss-section {
   display: block;
@@ -614,6 +621,16 @@ main > .ss-container.bsc-duo { grid-column: feature; inline-size: auto; margin-i
   display: block;
   margin-bottom: 0.2em;
   color: var(--text);
+}
+/* Each step scans as number / bold title / one-line gist / smaller detail,
+   instead of one long paragraph under the title. */
+.bsc-step-body .bsc-step-gist {
+  display: block;
+}
+.bsc-step-body .bsc-step-detail {
+  display: block;
+  margin-block-start: 0.3em;
+  font-size: 0.9rem;
 }
 .bsc-format-rows {
   margin: 1.15rem 0 0;
@@ -734,6 +751,16 @@ main .ss-flow > ul > li,
 main .ss-flow > ol > li,
 main .ss-faq p {
   max-inline-size: 50ch;
+}
+/* Smallprint meta lines join the same measure: the body group's 50ch renders
+   ~600px at 1440, and a ch at smallprint's 0.85rem is smaller, so the cap is
+   set in px to land the line in the same 600px width group (100% below it). */
+main .ss-smallprint,
+main .ss-flow > p.ss-smallprint,
+footer .ss-smallprint {
+  /* the body group's 50ch renders 600px at 1440; 35.3rem is the same width in
+     the fluid root unit, so both measures scale together (100% below it). */
+  max-inline-size: min(100%, 35.3rem);
 }
 main figure {
   margin: 1.5rem 0;

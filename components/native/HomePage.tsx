@@ -9,6 +9,17 @@ import type { PageContent } from "@/lib/content";
 type PageProps = { route: Route; content: PageContent; config: SiteConfig };
 type SectionT = PageContent["sections"][number];
 
+/**
+ * A step's body split after its first sentence: the gist scans as one line
+ * under the step's bold title, the rest sets smaller as the detail.
+ */
+function sentenceParts(body: string): [string, string?] {
+  const match = body.match(/^([\s\S]*?[.!?])(\s+[\s\S]+)?$/);
+  return match ? [match[1], match[2]?.trim()] : [body];
+}
+const stepGist = (body: string) => sentenceParts(body)[0];
+const stepDetail = (body: string) => sentenceParts(body)[1];
+
 function Body({ text }: { text: string }) {
   return (
     <>
@@ -87,7 +98,11 @@ export default function HomePage({ route, content, config }: PageProps) {
                       <li key={step.title}>
                         <span className="bsc-step-no">{n + 1}</span>
                         <span className="bsc-step-body">
-                          <strong>{step.title}</strong> {inline(step.body)}
+                          <strong>{step.title}</strong>
+                          <span className="bsc-step-gist">{inline(stepGist(step.body))}</span>
+                          {stepDetail(step.body) ? (
+                            <span className="bsc-step-detail">{inline(stepDetail(step.body))}</span>
+                          ) : null}
                         </span>
                       </li>
                     ))}
@@ -110,6 +125,12 @@ export default function HomePage({ route, content, config }: PageProps) {
           return (
             <Section key={s.id ?? index} id={s.id} title={s.title} level={2}>
               <Body text={s.body} />
+              {s.id === "privacy" ? (
+                <LedgerFlow
+                  label="The no-upload path drawn in code: the statement stays in your browser tab, the balances are checked in the browser, nothing is sent or stored"
+                  steps={["Stays in your tab", "Balances checked", "Nothing uploaded"]}
+                />
+              ) : null}
               {block.kind === "rows" && s.items?.length ? (
                 <dl className="bsc-format-rows">
                   {s.items.map((item) => (

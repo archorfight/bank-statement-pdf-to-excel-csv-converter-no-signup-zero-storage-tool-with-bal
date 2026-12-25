@@ -42,7 +42,7 @@
         "src": "/images/ledger-motif.png",
         "alt": "Abstract drawing of ruled ledger lines with one highlighted balance line"
       },
-      "body": "Converting a bank statement to Excel means an XLSX file your spreadsheet opens straight away: one header row, dates in one column, descriptions in the next, amounts as real numbers your formulas can use. Converting a bank statement to QuickBooks means a [QBO file](https://quickbooks.intuit.com/learn-support/en-us/bank-transactions/import-bank-transactions-from-a-csv-qbo-or-qfx-file/00/380731) carrying the same verified rows for a Bank Feed import. Every tier gets the same transaction table; only the formats, page allowance and batch size change."
+      "body": "Converting a bank statement to Excel means an XLSX file your spreadsheet opens straight away: one header row, dates in one column, descriptions in the next, amounts as real numbers your formulas can use.\n\nConverting a bank statement to QuickBooks means a [QBO file](https://quickbooks.intuit.com/learn-support/en-us/bank-transactions/import-bank-transactions-from-a-csv-qbo-or-qfx-file/00/380731) carrying the same verified rows for a Bank Feed import.\n\nEvery tier gets the same transaction table; only the formats, page allowance and batch size change."
     },
     {
       "id": "privacy",
