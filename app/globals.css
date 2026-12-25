@@ -721,3 +721,39 @@ main > .ss-container.bsc-duo { grid-column: feature; inline-size: auto; margin-i
     transition: none;
   }
 }
+
+/* Reading measure (post-launch batch): body paragraphs keep a scannable line
+   (about 45-90 characters) instead of running the full feature track, and
+   in-code visuals sit in the flow beside the prose they illustrate.
+   Specificity (0,1,2) so the rule wins over frame.css's .ss-flow measure.
+   50ch (not 72ch): at body copy's fluid size each ch is ~1.3 rendered
+   characters, so 50ch lands at ~65-70 characters per line, inside the
+   45-75/45-90 targets; ch keeps the line length proportional at every size. */
+main .ss-flow > p,
+main .ss-flow > ul > li,
+main .ss-flow > ol > li,
+main .ss-faq p {
+  max-inline-size: 50ch;
+}
+main figure {
+  margin: 1.5rem 0;
+}
+main figure img {
+  display: block;
+  inline-size: 100%;
+  height: auto;
+}
+main figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+.bsc-flow {
+  display: block;
+  inline-size: 100%;
+  height: auto;
+  margin: 1.35rem 0 0.35rem;
+}
+.bsc-motif-figure {
+  margin: 0.6rem 0 0.9rem;
+}

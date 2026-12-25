@@ -1,4 +1,5 @@
 import { Closing, Faq, HeroTool, Section, inline } from "@/components/Layout";
+import { LedgerFlow, SectionFigure } from "@/components/native/SectionVisuals";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import StatementConverter from "./StatementConverter";
@@ -91,9 +92,14 @@ export default function HomePage({ route, content, config }: PageProps) {
                       </li>
                     ))}
                   </ol>
+                  <LedgerFlow
+                    label="The conversion pipeline drawn in code: drop the PDF in, the rows are read locally, the balances are verified, then export to XLSX or CSV"
+                    steps={["Drop the PDF in", "Rows read locally", "Balances verified", "XLSX / CSV out"]}
+                  />
                 </Section>
                 <div className="bsc-margin-note">
                   <Section id={block.aside.id} title={block.aside.title} level={2}>
+                    {block.aside.image ? <SectionFigure image={block.aside.image} eager /> : null}
                     <Body text={block.aside.body} />
                   </Section>
                 </div>

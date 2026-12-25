@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { Cards, Faq, Section, inline } from "@/components/Layout";
+import { SectionTable } from "@/components/native/SectionVisuals";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
@@ -81,6 +82,7 @@ export default function HowToConvertPdfBankStatementPage({ content, config }: Pa
         {content.sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title} level={2}>
             {rich(section.body ?? "")}
+            {section.table ? <SectionTable table={section.table} /> : null}
             {section.items?.length ? (
               <Cards>
                 {(section.items as Item[]).map((item) => (

@@ -22,7 +22,7 @@
         },
         {
           "title": "2. The parser reads the statement locally",
-          "body": "Layout rules for the banks the parser recognises identify where the transaction table starts, how columns are ordered, and how debits and credits are marked. This runs in your browser — the PDF is never sent to a server."
+          "body": "Layout rules for the banks the parser recognises identify where the transaction table starts, how columns are ordered, and how debits and credits are marked — in your browser, the PDF never sent to a server."
         },
         {
           "title": "3. The balance check runs",
@@ -37,7 +37,7 @@
     {
       "id": "balance-check",
       "title": "The balance check: how the table is verified",
-      "body": "After parsing, the converter reads the transaction table it just built and checks it against the two figures every bank prints on a statement: the opening balance and the closing balance. The arithmetic is simple and unforgiving:\n\n**opening balance + every transaction row = closing balance**\n\nDebits subtract, credits add, each row carries the running total forward, and the last row must land exactly on the closing balance the bank printed. If it does, the parsed table reconciles with the statement. The tool shows the verified opening and closing figures alongside the result, so you can compare them against the paper statement at a glance rather than taking the check on faith.\n\nA worked example, from statement to checked table, shows what this looks like in practice.",
+      "body": "After parsing, the converter reads the transaction table it just built and checks it against the two figures every bank prints on a statement: the opening balance and the closing balance. The arithmetic is simple and unforgiving:\n\n**opening balance + every transaction row = closing balance**\n\nDebits subtract, credits add, each row carries the running total forward, and the last row must land exactly on the closing balance the bank printed. If it does, the parsed table reconciles with the statement. The tool shows the verified opening and closing figures alongside the result, so you can compare them against the paper statement at a glance rather than taking the check on faith.",
       "items": [
         {
           "title": "What the statement says",
@@ -45,18 +45,27 @@
         },
         {
           "title": "What the parser produces",
-          "body": "A four-row table: $38.45 debit; $1,250.00 credit; $220.00 debit; $964.15 debit. Running forward: 4,182.60 − 38.45 = 4,144.15; + 1,250.00 = 5,394.15; − 220.00 = 5,174.15; − 964.15 = **4,210.00**."
+          "body": "A four-row table: $38.45 debit; $1,250.00 credit; $220.00 debit; $964.15 debit. Running forward from the printed opening figure: − 38.45 → 4,144.15; + 1,250.00 → 5,394.15; − 220.00 → 5,174.15; − 964.15 → **4,210.00**."
         },
         {
           "title": "What the check reports",
-          "body": "The running sum lands on the printed closing balance, so the table passes. The tool displays the verified opening and closing figures — $4,182.60 and $4,210.00 in this example — so you can see the check matched the statement, not just that it matched itself."
+          "body": "The running sum lands exactly on the printed closing balance, so the table passes: the parsed table reconciles with the statement. Because the check compares against the figures the bank printed, a pass means the table matches the statement — not just that it matched itself."
         }
       ]
     },
     {
       "id": "why-it-catches-errors",
       "title": "Why a passed check is evidence, not a promise",
-      "body": "The balance check is what makes this conversion trustworthy where others ask you to trust blindly. The three most common parsing failures all break the arithmetic:\n\n- **A dropped row** — the parser misses a transaction. The running sum now ends short of the printed closing balance, and the gap equals the missing amount.\n- **A duplicated row** — the same transaction is read twice. The sum overshoots the closing balance by exactly the duplicated amount.\n- **A misread row** — a digit is wrong, a debit is read as a credit, or two amounts are swapped. The sum misses the closing balance by some other figure.\n\nIn every case, the table cannot land on the printed closing balance unless the rows are right. That is what makes a passed check meaningful: it is evidence, computed against the bank's own printed figures, that the table reconciles with the statement before the file leaves the page. If the check fails, the tool shows it before you export — a failed reconciliation is flagged, never silently shipped."
+      "body": "The balance check is what makes this conversion trustworthy where others ask you to trust blindly. The three most common parsing failures all break the arithmetic, and each leaves its own signature in the gap between the running sum and the printed closing balance.\n\nIn every case, the table cannot land on the printed closing balance unless the rows are right. That is what makes a passed check meaningful: it is evidence, computed against the bank's own printed figures, that the table reconciles with the statement before the file leaves the page. It is also what bank statement conversion accuracy honestly means here — not a promise, but a check you can audit yourself against the figures the bank printed. If the check fails, the tool shows it before you export — a failed reconciliation is flagged, never silently shipped.",
+      "table": {
+        "caption": "The three parsing failures, and the gap each one leaves in the arithmetic",
+        "columns": ["Failure", "What the running sum does", "The clue in the gap"],
+        "rows": [
+          { "cells": ["A dropped row", "Ends short of the printed closing balance", "The shortfall equals the missing amount"] },
+          { "cells": ["A duplicated row", "Overshoots the closing balance", "The overshoot equals the duplicated amount"] },
+          { "cells": ["A misread row", "Misses the closing balance", "The gap matches no single row — a wrong digit or a swapped sign"] }
+        ]
+      }
     },
     {
       "id": "exports",
@@ -80,7 +89,15 @@
     {
       "id": "limits",
       "title": "Where accuracy is not guaranteed",
-      "body": "Honest limits, stated plainly. The parser works from layout rules for standard bank and credit card statement layouts, and it does well on the layouts it knows: tables printed as text, with recognisable column structure and debit/credit markers.\n\nIt is not guaranteed accurate on:\n\n- **Scanned or image-only statements.** If the PDF is a picture of a page rather than text, there are no characters for the layout rules to read. Accuracy on these is not guaranteed.\n- **Unusual or non-standard layouts.** Statements with irregular table structures, unconventional column orders or unmarked debit/credit columns can fall outside the parser's rules.\n\nThe important behaviour is what happens in these cases: the tool flags what it cannot read reliably instead of exporting silently wrong rows. A flagged statement means the parser is telling you the layout defeated it — not giving you a table that looks plausible and reconciles by luck. If your bank's layout consistently fails, priority help with unsupported layouts is part of the Pro plan on the [pricing page](/pricing/)."
+      "body": "Honest limits, stated plainly. The parser works from layout rules for standard bank and credit card statement layouts, and it does well on the layouts it knows: tables printed as text, with recognisable column structure and debit/credit markers.\n\nIt is not guaranteed accurate on:\n\n- **Scanned or image-only statements.** If the PDF is a picture of a page rather than text, there are no characters for the layout rules to read. Accuracy on these is not guaranteed.\n- **Unusual or non-standard layouts.** Statements with irregular table structures, unconventional column orders or unmarked debit/credit columns can fall outside the parser's rules.\n\nThe important behaviour is what happens in these cases: the tool flags what it cannot read reliably instead of exporting silently wrong rows. A flagged statement means the parser is telling you the layout defeated it — not giving you a table that looks plausible and reconciles by luck. If your bank's layout consistently fails, priority help with unsupported layouts is part of the Pro plan on the [pricing page](/pricing/).",
+      "table": {
+        "caption": "The two cases where accuracy is not guaranteed",
+        "columns": ["Statement type", "Why the parser can't vouch for it", "What the tool does"],
+        "rows": [
+          { "cells": ["Scanned or image-only PDF", "A picture of a page has no characters for the layout rules to read", "Flags the statement instead of exporting rows"] },
+          { "cells": ["Unusual or non-standard layout", "Irregular table structure or unmarked debit/credit columns fall outside the rules", "Flags the layout and points to the support route"] }
+        ]
+      }
     },
     {
       "id": "verify-yourself",

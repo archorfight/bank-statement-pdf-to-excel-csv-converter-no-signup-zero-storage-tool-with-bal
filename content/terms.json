@@ -34,6 +34,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Service"
+    "name": "Terms of Service",
+    "dateModified": "2026-12-23"
   }
 }

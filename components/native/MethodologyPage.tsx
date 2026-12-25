@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { Faq, Points, Section, inline } from "@/components/Layout";
+import { SectionTable } from "@/components/native/SectionVisuals";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
@@ -75,6 +76,7 @@ export default function MethodologyPage({ content, config }: PageProps) {
         {content.sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title} level={2}>
             {rich(section.body ?? "")}
+            {section.table ? <SectionTable table={section.table} /> : null}
             {section.items?.length ? (
               <Points items={(section.items as Item[]).map((item) => ({ title: item.title, text: rich(item.body ?? "") }))} />
             ) : null}

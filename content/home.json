@@ -23,7 +23,7 @@
       "steps": [
         {
           "title": "Drop in your statement",
-          "body": "Choose the PDF your bank's website gives you — the file picker takes a drag-and-drop too. The parser runs on your own device, so a multi-page statement reads in place with no upload step to wait for."
+          "body": "Choose the PDF your bank's website gives you — the file picker takes a drag-and-drop too. The parser runs on your own device, so a multi-page statement reads in place, no upload step."
         },
         {
           "title": "Let it check the balance",
@@ -38,7 +38,11 @@
     {
       "id": "formats",
       "title": "Excel and QuickBooks, without the cleanup",
-      "body": "Converting a bank statement to Excel means an XLSX file your spreadsheet opens straight away: one header row, dates in one column, descriptions in the next, amounts as real numbers your formulas can use — not text you have to retype. Converting a bank statement to QuickBooks means a QBO file carrying the same verified rows for a Bank Feed import. Every tier gets the same transaction table; only the formats, page allowance and batch size change."
+      "image": {
+        "src": "/images/ledger-motif.png",
+        "alt": "Abstract drawing of ruled ledger lines with one highlighted balance line"
+      },
+      "body": "Converting a bank statement to Excel means an XLSX file your spreadsheet opens straight away: one header row, dates in one column, descriptions in the next, amounts as real numbers your formulas can use. Converting a bank statement to QuickBooks means a [QBO file](https://quickbooks.intuit.com/learn-support/en-us/bank-transactions/import-bank-transactions-from-a-csv-qbo-or-qfx-file/00/380731) carrying the same verified rows for a Bank Feed import. Every tier gets the same transaction table; only the formats, page allowance and batch size change."
     },
     {
       "id": "privacy",
@@ -58,7 +62,7 @@
     },
     {
       "question": "What does the balance check actually catch?",
-      "answer": "Press Verify balances and it compares the parsed rows against the opening balance and the closing balance printed on the statement itself. A row that was dropped, counted twice, or read with a wrong amount breaks that arithmetic, so the check flags it before you export. It won't catch a description spelled oddly — read the descriptions once."
+      "answer": "Press Verify balances and it compares the parsed rows against the [opening balance and the closing balance](https://en.wikipedia.org/wiki/Bank_statement) printed on the statement itself. A row that was dropped, counted twice, or read with a wrong amount breaks that arithmetic, so the check flags it before you export. It won't catch a description spelled oddly — read the descriptions once."
     },
     {
       "question": "How big is one page?",
@@ -78,7 +82,7 @@
     },
     {
       "question": "How do I export a bank statement to CSV?",
-      "answer": "Convert the statement the same way — drop in the PDF, fix any row that needs it, press Verify balances — then take the .csv download instead of the Excel one. The CSV export is available on every tier and takes the checked table exactly as it stands: one header row with plain date, description and amount values that any spreadsheet or import tool opens."
+      "answer": "Convert the statement the same way — drop in the PDF, fix any row that needs it, press Verify balances — then take the .csv download instead of the Excel one. The CSV export is available on every tier and takes the checked table exactly as it stands: one header row with plain [comma-separated values](https://en.wikipedia.org/wiki/Comma-separated_values) — date, description and amount — that any spreadsheet or import tool opens."
     },
     {
       "question": "How do I get a QuickBooks-ready QBO file from a bank statement?",
