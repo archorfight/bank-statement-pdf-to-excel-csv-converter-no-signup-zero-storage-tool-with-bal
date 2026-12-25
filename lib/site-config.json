@@ -221,6 +221,17 @@
       "navLabel": "Methodology",
       "lastModified": "2026-12-25",
       "canonical": "/methodology/"
+    },
+    {
+      "path": "/how-to-convert-pdf-bank-statement/",
+      "contentKey": "how-to-convert-pdf-bank-statement",
+      "role": "guide",
+      "title": "How to Convert a PDF Bank Statement to Excel",
+      "description": "Step-by-step: turn a PDF bank statement into an Excel table, check every row against the opening and closing balance, and export XLSX or CSV. No signup.",
+      "index": true,
+      "navLabel": "PDF to Excel guide",
+      "lastModified": "2026-12-25",
+      "canonical": "/how-to-convert-pdf-bank-statement/"
     }
   ],
   "nav": [
@@ -908,6 +919,10 @@
         {
           "label": "Methodology",
           "href": "/methodology/"
+        },
+        {
+          "label": "PDF to Excel guide",
+          "href": "/how-to-convert-pdf-bank-statement/"
         }
       ]
     },

@@ -85,6 +85,13 @@ export default function MethodologyPage({ content, config }: PageProps) {
             <Faq items={content.faq.map((item) => ({ question: item.question, answer: item.answer }))} />
           </Section>
         ) : null}
+        <p className="ss-hint">
+          Related:{" "}
+          <a href="/how-to-convert-pdf-bank-statement/">
+            How to convert a PDF bank statement to Excel
+          </a>{" "}
+          — the step-by-step walkthrough of the converter described on this page.
+        </p>
       </main>
       <SiteFooter config={config} />
     </>

@@ -1,0 +1,77 @@
+{
+  "title": "How to Convert a PDF Bank Statement to Excel",
+  "description": "Step-by-step: turn a PDF bank statement into an Excel table, check every row against the opening and closing balance, and export XLSX or CSV. No signup.",
+  "h1": "How to Convert a PDF Bank Statement to Excel",
+  "heroText": "Three moves: open the PDF, let the converter parse the transaction table, export to Excel. This page walks a real statement through each step — including the balance check against the printed opening and closing balances — so you end with a verified XLSX file, not just a table you hope is right. The converter itself is [on the home page](/).",
+  "ctas": [
+    {
+      "label": "Open the converter",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "worked-example",
+      "title": "Try it: a worked statement, checked before export",
+      "body": "Before the step-by-step, here is what a conversion looks like end to end on a sample monthly statement. Follow it once and you will know exactly what to look for on your own PDF — the parsed table, the balances, and the check that tells you the table is complete.\n\nThe sample statement is a single page of transaction text. It prints these figures: an **opening balance of $4,182.60**, four transactions, and a **closing balance of $4,210.00**. That closing figure is the anchor for everything that follows: whatever the converter produces must reconcile with it, or the table is wrong.",
+      "items": [
+        {
+          "title": "The statement's transaction table",
+          "body": "Four rows as printed on the PDF: Mar 03 — Office supplies — $38.45 (debit); Mar 07 — Client payment — $1,250.00 (credit); Mar 14 — Software subscription — $220.00 (debit); Mar 21 — Card payment — $964.15 (debit)."
+        },
+        {
+          "title": "The parsed table",
+          "body": "The converter reads the same four rows into columns — date, description, amount, debit or credit marker. One header row at the top, no footers or page furniture mixed in."
+        },
+        {
+          "title": "The balance check",
+          "body": "Running the rows forward from the opening balance: 4,182.60 − 38.45 = 4,144.15; + 1,250.00 = 5,394.15; − 220.00 = 5,174.15; − 964.15 = **4,210.00**. The running sum lands exactly on the printed closing balance, so the check passes and the table is verified — every row is present and every amount was read correctly."
+        }
+      ]
+    },
+    {
+      "id": "step-1-open",
+      "title": "Step 1: Open the PDF in the converter",
+      "body": "Load the statement into the converter on the [home page](/). There is no form to fill in and no account to create — you choose a PDF and parsing starts. The conversion runs in your visitor's browser: nothing is uploaded, nothing is stored, and closing the tab leaves nothing behind.\n\nThe parser works from layout rules for standard bank statement formats. It finds where the transaction table starts, reads the column order, and separates debits from credits — including picking up the balance column when the statement prints one. If your statement is one of the supported layouts (more on coverage below), the table appears in seconds; if the layout defeats the parser, the tool says so rather than shipping rows it cannot vouch for.\n\nHow to know this step went well: the table on screen should start with the first transaction of the statement period and end with the last, with no summary lines or page headers swallowed into the rows. If the first screenful looks like clean transaction rows, move to the balance check."
+    },
+    {
+      "id": "step-2-balances",
+      "title": "Step 2: Check the balances",
+      "body": "Every bank statement prints two figures that make verification possible: the opening balance and the closing balance. Find them on the PDF — usually at the top and bottom of the transaction section — and confirm or type them into the converter, then run the balance verification.\n\nThe arithmetic is unforgiving: **opening balance + every transaction row = closing balance**. Each debit subtracts, each credit adds, and the last row must land exactly on the printed closing figure. On the worked statement above, the check passed because 4,182.60 plus the four rows came to exactly 4,210.00.\n\nWhat a mismatch means: the parsed table is not the statement's table. Most often it is a **dropped row** — the sum ends short of the closing balance by exactly the missing amount. It can also be a **misread row** (a digit wrong, or a debit read as a credit) or a **duplicated row**, each producing a different gap. The gap itself is a clue: if it equals one transaction's amount, look for that transaction missing from the table; if it matches no single row, look for a misread amount.\n\nDo not export from a failed check. The point of running it is that you only trust a table that reconciles with figures the bank printed — not one that merely looks plausible."
+    },
+    {
+      "id": "step-3-export",
+      "title": "Step 3: Export to Excel or CSV",
+      "body": "Once the check passes, download the table in the format your next step needs:\n\n- **XLSX** — one header row, then dates, descriptions and amounts in columns. Opens in Microsoft Excel (and Excel-compatible apps like Google Sheets or LibreOffice Calc) ready for sorting, filtering and pivot tables, with no cleanup pass.\n- **CSV** — the same rows as plain comma-separated text, for any tool that imports delimited files.\n\nFor most Excel workflows the XLSX is the right choice: dates arrive as dates and amounts as numbers, so formulas work immediately. Pick the CSV when a different tool — an import wizard, a script, another spreadsheet — expects plain text.\n\nWith the file downloaded and the check passed, the job is done: a verified transaction table that reconciles with the statement, sitting in your spreadsheet, and the original PDF never having left your machine."
+    },
+    {
+      "id": "csv-and-quickbooks",
+      "title": "CSV and QuickBooks: same rows, other formats",
+      "body": "The balance-checked rows are format-independent. The CSV export carries the identical table — same dates, descriptions and amounts that passed the check — in plain text for any destination that accepts it.\n\nQuickBooks is different in one way: its bank-import feature expects a **.qbo file**, not a spreadsheet, so the verified rows are also available as a QuickBooks-formatted export for direct import into your books. The QBO export is a paid-plan feature; the [pricing page](/pricing/) lists which plans include it. Whichever format you choose, the verification is the same — the check runs on the table before export, not on the file format."
+    },
+    {
+      "id": "when-it-wont-convert",
+      "title": "When a statement won't convert",
+      "body": "Two cases account for nearly every failed conversion, and both are easy to spot before you waste time on a bad table.\n\n**Scanned or image-only PDFs.** If the PDF is a picture of a page rather than text, there is no text layer for the parser to read. Spot it in seconds: open the PDF in any reader and try to select a line of the transaction table with your cursor. If nothing highlights, it is an image, and no text-based converter can parse it reliably — you would need the original electronic statement from your bank instead of the scanned copy.\n\n**Unsupported layouts.** The parser reads statements through layout rules, and its coverage at launch is **Chase, Bank of America and Wells Fargo** statements. A layout outside the rules can produce rows that look right but are wrong — which is precisely why the balance check exists. If the check fails and no dropped or misread row explains the gap, suspect the layout rather than your balances.\n\nThe [methodology page](/methodology/) explains the parsing and verification pipeline in full, including where the check can and cannot help. If your bank's layout consistently fails, send the statement to the support email on that page: unsupported layouts get added over time, and the remediation route is how coverage grows."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do scanned bank statements work?",
+      "answer": "No. A scanned statement is an image with no text layer, so there is nothing for the parser to read. Test by trying to select the transaction text with your cursor; if it won't highlight, request the electronic statement from your bank instead."
+    },
+    {
+      "question": "What does the balance check actually catch?",
+      "answer": "Any table that doesn't reconcile with the statement's printed figures: dropped rows, duplicated rows, and misread amounts or debit/credit signs. The gap between the running sum and the closing balance usually points straight at the faulty row."
+    },
+    {
+      "question": "Does my statement leave my browser? Do I need an account?",
+      "answer": "No signup, and no upload. Parsing happens locally in your browser, so the PDF is never sent to or stored on a server, and closing the tab discards everything."
+    },
+    {
+      "question": "Which banks are supported?",
+      "answer": "Chase, Bank of America and Wells Fargo statement layouts at launch. If your bank isn't covered, email the statement — the support route on the methodology page adds unsupported layouts over time."
+    }
+  ]
+}
