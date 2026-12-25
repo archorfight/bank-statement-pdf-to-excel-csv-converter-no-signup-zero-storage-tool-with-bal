@@ -2,7 +2,7 @@
   "title": "How to Convert a PDF Bank Statement to Excel",
   "description": "Step-by-step: turn a PDF bank statement into an Excel table, check every row against the opening and closing balance, and export XLSX or CSV. No signup.",
   "h1": "How to Convert a PDF Bank Statement to Excel",
-  "heroText": "Three moves: open the PDF, let the converter parse the transaction table, export to Excel. This page walks a real statement through each step — including the balance check against the printed opening and closing balances — so you end with a verified XLSX file, not just a table you hope is right. The converter itself is [on the home page](/).",
+  "heroText": "Three moves: open the PDF, let the converter parse the transaction table, export to Excel. This page walks a real statement through each step, balance check included, so you end with a verified XLSX file, not just a table you hope is right. The converter itself is [on the home page](/).",
   "ctas": [
     {
       "label": "Open the converter",
@@ -14,69 +14,101 @@
     {
       "id": "worked-example",
       "title": "Try it: a worked statement, checked before export",
-      "body": "Before the step-by-step, here is what a conversion looks like end to end on a sample monthly statement. Follow it once and you will know exactly what to look for on your own PDF — the parsed table, the balances, and the check that tells you the table is complete.\n\nThe sample statement is a single page of transaction text. It prints these figures: an **opening balance of $4,182.60**, four transactions, and a **closing balance of $4,210.00**. That closing figure is the anchor for everything that follows: whatever the converter produces must reconcile with it, or the table is wrong.",
+      "body": "A conversion end to end on a sample monthly statement: the parsed table, the balances, and the check that tells you the table is complete. The sample is a single page of transaction text, printing an **opening balance of $4,182.60**, four transactions and a **closing balance of $4,210.00**.",
       "table": {
         "caption": "The sample statement's transaction table, as printed on the PDF",
-        "columns": ["Date", "Description", "Amount", "Type"],
+        "columns": ["Date", "Description", "Amount", "Type", "Running balance"],
         "rows": [
-          { "cells": ["Mar 03", "Office supplies", "$38.45", "Debit"] },
-          { "cells": ["Mar 07", "Client payment", "$1,250.00", "Credit"] },
-          { "cells": ["Mar 14", "Software subscription", "$220.00", "Debit"] },
-          { "cells": ["Mar 21", "Card payment", "$964.15", "Debit"] }
+          { "cells": ["Mar 03", "Office supplies", "$38.45", "Debit", "4,144.15"] },
+          { "cells": ["Mar 07", "Client payment", "$1,250.00", "Credit", "5,394.15"] },
+          { "cells": ["Mar 14", "Software subscription", "$220.00", "Debit", "5,174.15"] },
+          { "cells": ["Mar 21", "Card payment", "$964.15", "Debit", "4,210.00"] }
         ]
       },
       "items": [
         {
           "title": "The parsed table",
-          "body": "The converter reads the same four rows into columns — date, description, amount, debit or credit marker. One header row at the top, no footers or page furniture mixed in."
+          "body": "The same four rows, now in columns — this is the table the balance check has to account for."
         },
         {
           "title": "The balance check",
-          "body": "Running the rows forward from the opening balance: 4,182.60 − 38.45 = 4,144.15; + 1,250.00 = 5,394.15; − 220.00 = 5,174.15; − 964.15 = **4,210.00**. The running sum lands exactly on the printed closing balance, so the check passes and the table is verified — every row is present and every amount was read correctly."
+          "body": "Running the rows forward from the opening balance: 4,182.60 − 38.45 = 4,144.15; + 1,250.00 = 5,394.15; − 220.00 = 5,174.15; − 964.15 = **4,210.00** — exactly the printed closing balance. Every row present, every amount read correctly."
         }
       ]
     },
     {
       "id": "step-1-open",
       "title": "Step 1: Open the PDF in the converter",
-      "body": "Load the statement into the converter on the [home page](/). There is no form to fill in and no account to create — you choose a PDF and parsing starts. Parsing happens locally in your browser, so the PDF is never sent to or stored on a server, and closing the tab discards everything.\n\nThe parser works from layout rules for standard bank statement formats: it finds where the transaction table starts, reads the column order, and separates debits from credits, picking up the balance column when the statement prints one. Supported layouts parse in seconds; if the layout defeats the parser, the tool says so rather than shipping rows it cannot vouch for.\n\nHow to know it went well: the table starts with the statement's first transaction and ends with its last, no summary lines or page headers swallowed into the rows. Then move to the balance check."
+      "body": "Load the statement into the converter on the [home page](/). There is no form to fill in and no account to create — you choose a PDF and parsing starts. Parsing happens locally in your browser, so the PDF is never sent to or stored on a server, and closing the tab discards everything.\n\nThe parser works from layout rules for standard bank statement formats, and it reads the statement's own quirks the way the bank prints them — negative amounts in brackets, dates without a year, running balances that restart at a page break. This is what it reads off the page:\n\nYou know it went well when the table runs from the statement's first transaction to its last; if the layout defeats the parser, the tool says so rather than shipping rows it cannot vouch for. Then move to the balance check.",
+      "table": {
+        "caption": "What the parser reads off the statement",
+        "columns": ["On the PDF", "What the converter does with it"],
+        "rows": [
+          { "cells": ["Where the transaction table starts", "Finds the first row, skips page headers and summary lines"] },
+          { "cells": ["The column order", "Reads date, description and amount under one header row"] },
+          { "cells": ["Debit and credit markers", "Separates the two, so every amount carries the right sign"] },
+          { "cells": ["A balance column", "Picked up when the statement prints one"] },
+          { "cells": ["Currency symbols and thousand separators", "Normalised, so $1,250.00 stays one amount, never three"] }
+        ]
+      }
     },
     {
       "id": "step-2-balances",
       "title": "Step 2: Check the balances",
-      "body": "Every bank statement prints two figures that make verification possible: the opening balance and the closing balance. Find them on the PDF — usually at the top and bottom of the transaction section — and confirm or type them into the converter, then run the balance verification.\n\nThe arithmetic is unforgiving: **opening balance + every transaction row = closing balance**. Each debit subtracts, each credit adds, and the last row must land exactly on the printed closing figure. On the worked statement above, the check passed because 4,182.60 plus the four rows came to exactly 4,210.00.\n\nWhat a mismatch means: the parsed table is not the statement's table. Most often it is a **dropped row**; it can also be a **misread row** or a **duplicated row**. The gap between the running sum and the closing balance is the clue — read it off this table.\n\nDo not export from a failed check — only trust a table that reconciles with figures the bank printed, not one that merely looks plausible.",
+      "body": "Find the statement's two printed figures — the opening and closing balance, usually at the top and bottom of the transaction section — and confirm or type them into the converter, then run the balance verification.\n\nThe arithmetic is unforgiving: **opening balance + every transaction row = closing balance**. Each debit subtracts, each credit adds, and the last row must land exactly on the printed closing figure.\n\nWhat a mismatch means: the parsed table is not the statement's table. Most often a **dropped row**, sometimes a **misread** or **duplicated** one. The gap between the running sum and the closing balance is the clue:\n\nDo not export from a failed check — trust only a table that reconciles with figures the bank printed.",
       "table": {
         "caption": "Reading a failed check: what the gap points at",
         "columns": ["Gap between the running sum and the closing balance", "Likely cause", "What to look for"],
         "rows": [
-          { "cells": ["Short by exactly one transaction's amount", "A dropped row", "A row the parser skipped — compare the row count against the PDF"] },
-          { "cells": ["One amount wrong, or a debit read as a credit", "A misread row", "A digit or a sign — re-read that row on the PDF"] },
-          { "cells": ["The sum runs past the closing balance", "A duplicated row", "A row read twice — check for a repeated date and amount"] }
+          { "cells": ["Short by exactly one transaction's amount", "A dropped row", "Compare the row count against the PDF"] },
+          { "cells": ["One amount wrong, or a debit read as a credit", "A misread row", "Re-read that row on the PDF: a digit or a sign"] },
+          { "cells": ["The sum runs past the closing balance", "A duplicated row", "Check for a repeated date and amount"] },
+          { "cells": ["Off by a cent or two", "Rounding in the bank's printed figures", "The small adjustment line the bank added before closing"] }
         ]
       }
     },
     {
       "id": "step-3-export",
       "title": "Step 3: Export to Excel or CSV",
-      "body": "Once the check passes, download the table in the format your next step needs — dates arrive as dates and amounts as numbers, so formulas work immediately.\n\nWith the file downloaded and the check passed, the job is done: a verified transaction table that reconciles with the statement, sitting in your spreadsheet, and the original PDF never having left your machine.",
+      "body": "Once the check passes, download the table in the format your next step needs — dates arrive as dates and amounts as numbers, so formulas work immediately. Amounts export as plain numbers with a decimal point, so SUM, filters and lookups need no clean-up. The same checked rows carry to every destination: CSV as plain text for import wizards and scripts, QuickBooks as a **.qbo** export — a paid-plan feature; the [pricing page](/pricing/) lists which plans include it. Downloaded and verified, the job is done.",
       "table": {
         "caption": "Which export fits which next step",
         "columns": ["Format", "What you get", "Best for"],
         "rows": [
-          { "cells": ["XLSX", "One header row, then dates, descriptions and amounts in columns — sorting, filtering and pivot tables work with no cleanup pass", "Excel, Google Sheets, LibreOffice Calc"] },
-          { "cells": ["CSV", "The same checked rows as plain comma-separated text", "Import wizards, scripts, other spreadsheets"] }
+          { "cells": ["XLSX", "Dates, descriptions and amounts in columns; sorting, filtering and pivot tables work straight away", "Excel, Google Sheets, LibreOffice Calc"] },
+          { "cells": ["CSV", "The same checked rows as plain comma-separated text", "Import wizards, scripts, other spreadsheets"] },
+          { "cells": ["QBO (paid plan)", "The checked rows wrapped in QuickBooks' own import format", "Straight into QuickBooks, no spreadsheet step in between"] }
         ]
       }
     },
     {
-      "id": "csv-and-quickbooks",
-      "title": "CSV and QuickBooks: same rows, other formats",
-      "body": "The balance-checked rows are format-independent: the CSV export carries the identical table — same dates, descriptions and amounts that passed the check — in plain text for any destination that accepts it. QuickBooks expects a **.qbo file**, not a spreadsheet, so the verified rows are also available as a QuickBooks-formatted export; the QBO export is a paid-plan feature, and the [pricing page](/pricing/) lists which plans include it. Whichever format you choose, the check runs on the table before export, not on the file format."
+      "id": "multi-page-statements",
+      "title": "Multi-page statements: pages stitch into one table",
+      "body": "A statement longer than one page needs no special handling: drop the whole PDF in, and the parser stitches the pages into one continuous table. The check then runs across the whole stitched table, from the first page's printed opening balance to the last page's printed closing balance — so a page missing from the middle breaks the check instead of passing silently:",
+      "table": {
+        "caption": "What happens at a page boundary",
+        "columns": ["At the page break", "What the converter does"],
+        "rows": [
+          { "cells": ["A repeated page header or column titles", "Skipped, so no header row ever lands in your data"] },
+          { "cells": ["A transaction row split across the break", "The two halves are joined back into one row"] },
+          { "cells": ["The running balance column", "Carried across pages, so a dropped page cannot pass the check"] },
+          { "cells": ["Page two opens mid-month, no repeated header", "Detected by the running balance and stitched in its printed order"] }
+        ]
+      }
     },
     {
       "id": "when-it-wont-convert",
       "title": "When a statement won't convert",
-      "body": "Two cases account for nearly every failed conversion, and both are easy to spot.\n\n**Scanned or image-only PDFs** have no text layer for the parser to read. Spot it in seconds: try to select a line of the transaction table with your cursor — if nothing highlights, it is an image, and you need the original electronic statement from your bank.\n\n**Unsupported layouts** can produce rows that look right but are wrong — which is precisely why the balance check exists. Coverage at launch is **Chase, Bank of America and Wells Fargo**; if the check fails and no dropped or misread row explains the gap, suspect the layout rather than your balances.\n\nThe [methodology page](/methodology/) explains the parsing and verification pipeline in full. If your bank's layout consistently fails, send the statement to the support email on that page: unsupported layouts get added over time."
+      "body": "Two cases account for nearly every failed conversion, and both are easy to spot:\n\nRows that look right but are wrong are exactly why the balance check exists. Coverage at launch is **Chase, Bank of America and Wells Fargo**; the [methodology page](/methodology/) explains the parsing and verification pipeline in full, and carries the support email for layouts that consistently fail — unsupported layouts get added over time.",
+      "table": {
+        "caption": "The two failures, and how to spot each",
+        "columns": ["Case", "How to spot it", "What to do"],
+        "rows": [
+          { "cells": ["Scanned or image-only PDF", "Selecting a transaction line highlights nothing — the page has no text layer", "Ask your bank for the original electronic statement"] },
+          { "cells": ["Unsupported layout", "The check fails and no dropped, misread or duplicated row explains the gap", "Suspect the layout rather than your balances; send the statement in"] },
+          { "cells": ["A password-protected PDF", "The converter reports an encrypted file before parsing starts", "Remove the password, save an unlocked copy, convert that"] }
+        ]
+      }
     }
   ],
   "faq": [
@@ -91,6 +123,18 @@
     {
       "question": "Does my statement leave my browser? Do I need an account?",
       "answer": "No signup, and no upload. Parsing happens locally in your browser, so the PDF is never sent to or stored on a server, and closing the tab discards everything."
+    },
+    {
+      "question": "My statement runs several pages — is that one conversion or several?",
+      "answer": "One. Give the converter the whole PDF: the pages are stitched into a single transaction table, and the balance check runs across all of them, from the first page's opening balance to the last page's closing balance."
+    },
+    {
+      "question": "Can I convert a credit-card or business statement?",
+      "answer": "If it has the shape the parser expects — a transaction table with dates and amounts, plus an opening and closing balance — yes, and the same check applies. Invoices, receipts and payslips carry no balance pair to verify against, so they are out of scope."
+    },
+    {
+      "question": "Why won't the converter export a failed check?",
+      "answer": "Because a spreadsheet that reconciles to a figure the bank never printed is worse than none: the discrepancy surfaces a month later, mid-reconciliation, when nobody remembers which row was lost. Refusing the download turns a silent error into something you can fix immediately."
     },
     {
       "question": "Which banks are supported?",
