@@ -29,6 +29,22 @@ export default function PricingPage({ route, content, config }: PageProps) {
   const strings = uiStringsFor("en");
   const plans = content.sections.find((section) => section.id === "plans");
 
+  // The "last updated" marker comes from the comparison table's own check
+  // dates (the same source PageRenderer's latestCheckedAt feeds dateModified
+  // from), so the visible marker and the schema stay one date.
+  const comparison = content.sections.find((section) => section.id === "comparison") as ((typeof content.sections)[number] & { table?: TableShape }) | undefined;
+  const checkedDates: string[] = [];
+  const addDate = (value: unknown): void => {
+    if (typeof value === "string") {
+      const match = value.match(/\d{4}-\d{2}-\d{2}/);
+      if (match) checkedDates.push(match[0]);
+    }
+  };
+  addDate(comparison?.table?.lastCheckedAt);
+  for (const row of comparison?.table?.rows ?? []) addDate(row.observedAt);
+  checkedDates.sort();
+  const lastUpdated = checkedDates.at(-1) ?? null;
+
   const byKey = new Map<string, PlanItem>();
   for (const item of (plans?.items ?? []) as PlanItem[]) byKey.set(itemKey(item.title), item);
 
@@ -62,7 +78,13 @@ export default function PricingPage({ route, content, config }: PageProps) {
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <Section id="pricing-head" title={content.h1} level={1} lead={content.heroText} className="ss-doc-head" />
+        <Section id="pricing-head" title={content.h1} level={1} lead={content.heroText} className="ss-doc-head">
+          {lastUpdated ? (
+            <p className="ss-smallprint">
+              Last updated <time dateTime={lastUpdated}>{lastUpdated}</time>.
+            </p>
+          ) : null}
+        </Section>
         {content.sections.map((section) => {
           if (section.id === "plans" && plans) {
             return (
