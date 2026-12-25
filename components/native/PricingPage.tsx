@@ -10,14 +10,6 @@ type PageProps = { route: Route; content: PageContent; config: SiteConfig };
 type PlanItem = { title: string; body: string };
 type TableShape = { caption?: string; columns: string[]; rows: { cells: string[]; observedAt?: string }[]; lastCheckedAt?: string };
 
-function latestObservedAt(table: TableShape | undefined): string | undefined {
-  if (!table) return undefined;
-  const dates = [table.lastCheckedAt, ...table.rows.map((row) => row.observedAt)].filter(
-    (value): value is string => typeof value === "string",
-  );
-  return dates.sort().at(-1);
-}
-
 function itemKey(title: string): string {
   if (title.startsWith("Plus annual")) return "plus-annual";
   if (title.startsWith("Pro annual")) return "pro-annual";
@@ -114,11 +106,6 @@ export default function PricingPage({ route, content, config }: PageProps) {
                         </tbody>
                       </table>
                     </div>
-                    {latestObservedAt(table) ? (
-                      <p className="ss-smallprint">
-                        Limits checked <time dateTime={latestObservedAt(table)}>{latestObservedAt(table)}</time>.
-                      </p>
-                    ) : null}
                   </>
                 ) : null}
               </Section>

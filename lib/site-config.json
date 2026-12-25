@@ -210,6 +210,17 @@
       "copyContractRef": "copy:81f151b9533666a1457adfac45d6a090b93f01cfb757defa57ddb09d807c9991",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/methodology/",
+      "contentKey": "methodology",
+      "role": "guide",
+      "title": "How Bank Statement Conversion Accuracy Is Verified",
+      "description": "How our balance-checked conversion works: the parser checks every transaction table against the statement's opening and closing balances before you export.",
+      "index": true,
+      "navLabel": "Methodology",
+      "lastModified": "2026-12-25",
+      "canonical": "/methodology/"
     }
   ],
   "nav": [
@@ -893,6 +904,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Methodology",
+          "href": "/methodology/"
         }
       ]
     },

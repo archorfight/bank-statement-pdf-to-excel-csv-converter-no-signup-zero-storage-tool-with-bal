@@ -8,7 +8,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Monthly and annual billing for the subscriptions, a one-time pack alongside them. Every paid tier includes the same balance-checked conversion.",
+      "body": "Monthly and annual billing for the subscriptions, a one-time pack alongside them. Every paid tier includes the same balance-checked conversion — see [how the converter verifies accuracy](/methodology/).",
       "items": [
         {
           "title": "Free",
