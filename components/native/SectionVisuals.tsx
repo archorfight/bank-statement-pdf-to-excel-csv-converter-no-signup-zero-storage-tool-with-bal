@@ -57,6 +57,43 @@ export function SectionFigure({ image, eager }: { image: PageImage; eager?: bool
   );
 }
 
+export function CheckReport({ label }: { label: string }) {
+  const lines: [string, string][] = [
+    ["Running sum of parsed rows", "$4,812.50"],
+    ["Printed opening balance", "$1,000.00"],
+    ["Printed closing balance", "$4,812.50"],
+  ];
+  return (
+    <figure className="bsc-check-report" role="img" aria-label={label}>
+      {lines.map(([name, value]) => (
+        <div key={name} className="bsc-check-line">
+          <span>{name}</span>
+          <strong>{value}</strong>
+        </div>
+      ))}
+      <p className="bsc-check-result">Pass — the sum lands exactly on the printed closing balance.</p>
+      <figcaption>
+        An example of the report the balance check shows beside your table before export.
+      </figcaption>
+    </figure>
+  );
+}
+
+export function LimitsFigure({ label }: { label: string }) {
+  return (
+    <figure className="bsc-limits" role="img" aria-label={label}>
+      <div className="bsc-limit">
+        <strong>Text-based statement</strong>
+        <span>Table rows stored as characters, with clear columns — parsed row by row.</span>
+      </div>
+      <div className="bsc-limit bsc-limit-flag">
+        <strong>Scanned or image-only statement</strong>
+        <span>A picture of a page, with no characters to read — flagged, never exported.</span>
+      </div>
+    </figure>
+  );
+}
+
 export function LedgerFlow({ steps, label }: { steps: string[]; label: string }) {
   const width = 560;
   const height = 96;

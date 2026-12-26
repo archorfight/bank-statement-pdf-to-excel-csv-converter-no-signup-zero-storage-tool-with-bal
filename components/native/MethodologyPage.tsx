@@ -1,7 +1,7 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
-import { Faq, Points, Section, inline } from "@/components/Layout";
-import { SectionTable } from "@/components/native/SectionVisuals";
+import { Cards, Faq, Section, inline } from "@/components/Layout";
+import { CheckReport, LedgerFlow, LimitsFigure, SectionTable } from "@/components/native/SectionVisuals";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
@@ -13,7 +13,7 @@ type Item = { title: string; body: string };
  * Approved copy, rendered as written: paragraphs, its own bullet and numbered
  * lists, its **bold** runs; markdown links stay live through the kit's inline().
  */
-function rich(text: string): ReactNode {
+function rich(text: string, afterFirst?: ReactNode): ReactNode {
   const runs = (chunk: string): ReactNode =>
     chunk
       .split(/(\*\*[^*]+\*\*)/g)
@@ -30,25 +30,32 @@ function rich(text: string): ReactNode {
     .filter(Boolean);
   return chunks.map((chunk, index) => {
     const lines = chunk.split("\n").map((line) => line.trim()).filter(Boolean);
+    let rendered: ReactNode;
     if (lines.length > 1 && lines.every((line) => line.startsWith("- "))) {
-      return (
-        <ul key={index}>
+      rendered = (
+        <ul>
           {lines.map((line, i) => (
             <li key={i}>{runs(line.slice(2))}</li>
           ))}
         </ul>
       );
-    }
-    if (lines.length > 1 && lines.every((line) => /^\d+\.\s/.test(line))) {
-      return (
-        <ol key={index}>
+    } else if (lines.length > 1 && lines.every((line) => /^\d+\.\s/.test(line))) {
+      rendered = (
+        <ol>
           {lines.map((line, i) => (
             <li key={i}>{runs(line.replace(/^\d+\.\s*/, ""))}</li>
           ))}
         </ol>
       );
+    } else {
+      rendered = <p>{runs(chunk)}</p>;
     }
-    return <p key={index}>{runs(chunk)}</p>;
+    return (
+      <Fragment key={index}>
+        {rendered}
+        {index === 0 && afterFirst ? afterFirst : null}
+      </Fragment>
+    );
   });
 }
 
@@ -80,10 +87,34 @@ export default function MethodologyPage({ route, content, config }: PageProps) {
         </Section>
         {content.sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title} level={2}>
-            {rich(section.body ?? "")}
+            {rich(
+              section.body ?? "",
+              section.id === "pipeline" ? (
+                <LedgerFlow
+                  label="The conversion pipeline drawn in code: the PDF is dropped in, the rows are read locally in the browser, the balances are verified, then export"
+                  steps={["Drop the PDF in", "Rows read locally", "Balances verified", "XLSX / CSV out"]}
+                />
+              ) : section.id === "balance-check" ? (
+                <CheckReport label="An example balance-check report: the running sum of the parsed rows, the printed opening and closing balances it was checked against, and a pass" />
+              ) : section.id === "limits" ? (
+                <LimitsFigure label="Where accuracy is guaranteed and where it is not: a text-based statement with characters and clear columns parses row by row; a scanned, image-only statement is flagged instead of exported" />
+              ) : section.id === "verify-yourself" ? (
+                <LedgerFlow
+                  label="The four self-verification steps drawn in order: match the printed balances, confirm the check passed, spot-check rows, then check the first and last rows"
+                  steps={["Match balances", "Confirm the pass", "Spot-check rows", "First & last rows"]}
+                />
+              ) : null,
+            )}
             {section.table ? <SectionTable table={section.table} /> : null}
             {section.items?.length ? (
-              <Points items={(section.items as Item[]).map((item) => ({ title: item.title, text: rich(item.body ?? "") }))} />
+              <Cards>
+                {(section.items as Item[]).map((item) => (
+                  <div key={item.title}>
+                    <h3>{item.title}</h3>
+                    {rich(item.body ?? "")}
+                  </div>
+                ))}
+              </Cards>
             ) : null}
           </Section>
         ))}

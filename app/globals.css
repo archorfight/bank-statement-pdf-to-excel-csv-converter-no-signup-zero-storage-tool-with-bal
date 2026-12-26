@@ -784,3 +784,49 @@ main figcaption {
 .bsc-motif-figure {
   margin: 0.6rem 0 0.9rem;
 }
+.bsc-check-report {
+  max-inline-size: 34rem;
+  margin: 1.35rem 0 0.9rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--accent-soft);
+}
+.bsc-check-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px dashed var(--accent);
+}
+.bsc-check-line span {
+  color: var(--text-soft);
+}
+.bsc-check-result {
+  margin: 0.6rem 0 0;
+  font-weight: 600;
+  color: var(--accent);
+}
+.bsc-limits {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  margin: 1.35rem 0 0.9rem;
+}
+.bsc-limit {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--ok-line);
+  border-radius: 10px;
+  background: var(--ok-soft);
+}
+.bsc-limit strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+.bsc-limit span {
+  color: var(--text-soft);
+}
+.bsc-limit-flag {
+  border-color: var(--warn-line);
+  background: var(--warn-soft);
+}

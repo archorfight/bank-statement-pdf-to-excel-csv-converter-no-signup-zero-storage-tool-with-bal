@@ -30,20 +30,15 @@
       "id": "balance-check",
       "title": "What a passed check proves, and the three common failure modes",
       "body": "Before you export, the bank statement balance check shows a short report: the running sum of the parsed table, the printed opening and closing figures it was checked against, and a pass or fail. A pass means the sum of every parsed row lands exactly on the printed closing balance — the table is complete and every amount was read as printed. A fail names the gap between where the running sum ended and the printed closing balance.\n\nWhat a pass does not prove matters as much as what it does. It is evidence — computed against figures the bank printed — that the parsed table reconciles with the statement; it is not a promise that the parser can read every layout, and a statement it cannot read reliably is flagged rather than exported. So bank statement conversion accuracy is stated as a check that can be repeated, not as a promise: any reader with the PDF can re-run the same comparison in seconds. The boundaries of the check are the subject of the sections below. If you want to verify converted bank statement figures end to end before trusting your own export, [the step-by-step guide](/how-to-convert-pdf-bank-statement/) walks one statement through the whole check.\n\nWhen the check fails, the gap points at the cause. Three failure modes account for nearly every failed check, and each leaves its own signature:",
-      "items": [
-        {
-          "title": "A dropped row",
-          "body": "The running sum ends short of the printed closing balance, and the shortfall equals the missing amount. If the converter reports a $220.00 shortfall, a $220.00 row was skipped."
-        },
-        {
-          "title": "A duplicated row",
-          "body": "The running sum overshoots the closing balance, and the overshoot equals the duplicated amount — the same row was read twice."
-        },
-        {
-          "title": "A misread row",
-          "body": "The sum misses the closing balance by an amount that matches no single row: one amount was read with a wrong digit or a swapped sign."
-        }
-      ]
+      "table": {
+        "caption": "The three common failure modes and the signature each leaves in the balance check",
+        "columns": ["Failure mode", "What the check reports", "What it points at"],
+        "rows": [
+          { "cells": ["A dropped row", "The running sum ends short of the printed closing balance, and the shortfall equals the missing amount", "A $220.00 shortfall means a $220.00 row was skipped"] },
+          { "cells": ["A duplicated row", "The running sum overshoots the closing balance, and the overshoot equals the duplicated amount", "The same row was read twice"] },
+          { "cells": ["A misread row", "The sum misses the closing balance by an amount that matches no single row", "One amount was read with a wrong digit or a swapped sign"] }
+        ]
+      }
     },
     {
       "id": "exports",
