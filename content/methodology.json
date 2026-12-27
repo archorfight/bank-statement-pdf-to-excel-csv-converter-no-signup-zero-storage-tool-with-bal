@@ -22,7 +22,7 @@
         },
         {
           "title": "No account, no signup, no upload",
-          "body": "The balance check runs entirely in your browser against the file you chose. Parsing happens locally in your browser, so the PDF is never sent to or stored on a server, and closing the tab discards everything."
+          "body": "The balance check runs entirely in your browser against the file you chose. Parsing runs entirely in your browser: the file is never uploaded, never stored, and gone when you close the tab — zero storage by design."
         }
       ]
     },
