@@ -85,9 +85,14 @@ export default function HowToConvertPdfBankStatementPage({ route, content, confi
           ) : null}
         </Section>
         {content.sections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} level={2}>
+          <Section
+            key={section.id}
+            id={section.id}
+            title={section.title}
+            level={2}
+            aside={section.table ? <SectionTable table={section.table} /> : null}
+          >
             {rich(section.body ?? "")}
-            {section.table ? <SectionTable table={section.table} /> : null}
             {section.items?.length ? (
               <Cards>
                 {(section.items as Item[]).map((item) => (
