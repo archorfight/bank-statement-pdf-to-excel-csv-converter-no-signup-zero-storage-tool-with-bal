@@ -14,7 +14,7 @@
     {
       "id": "worked-example",
       "title": "Try it: a worked statement, checked before export",
-      "body": "A conversion end to end on a sample monthly statement: the parsed table, the balances, and the check that tells you the table is complete. The sample is a single page of transaction text, printing an **opening balance of $4,182.60**, four transactions and a **closing balance of $4,210.00**.",
+      "body": "A conversion end to end on a sample monthly statement: the parsed table, the balances, and the check that tells you the table is complete. The sample is a single page of transaction text, printing an **opening balance of $4,182.60**, four transactions and a **closing balance of $4,210.00**. If you have been searching for how to convert PDF bank statement to Excel, this page is the whole job on one statement: parse, check against the printed balances, export.",
       "table": {
         "caption": "The sample statement's transaction table, as printed on the PDF",
         "columns": ["Date", "Description", "Amount", "Type", "Running balance"],
@@ -97,6 +97,11 @@
       }
     },
     {
+      "id": "csv-and-quickbooks",
+      "title": "CSV and QuickBooks: same rows, other formats",
+      "body": "The balance-checked rows are format-independent. The CSV export carries the identical table — same dates, descriptions and amounts that passed the check — in plain text for any destination that accepts it.\n\nQuickBooks is different in one way: its bank-import feature expects a **.qbo file**, not a spreadsheet, so the verified rows are also available as a QuickBooks-formatted export for direct import into your books. Whichever format you choose, the verification is the same — the check runs on the table before export, not on the file format."
+    },
+    {
       "id": "when-it-wont-convert",
       "title": "When a statement won't convert",
       "body": "Two cases account for nearly every failed conversion, and both are easy to spot:\n\nRows that look right but are wrong are exactly why the balance check exists. Coverage at launch is **Chase, Bank of America and Wells Fargo**; the [methodology page](/methodology/) explains the parsing and verification pipeline in full, and carries the support email for layouts that consistently fail — unsupported layouts get added over time.",
@@ -122,7 +127,7 @@
     },
     {
       "question": "Does my statement leave my browser? Do I need an account?",
-      "answer": "No signup, and no upload. Parsing happens locally in your browser, so the PDF is never sent to or stored on a server, and closing the tab discards everything."
+      "answer": "No signup, and no upload. The statement is read entirely inside your own browser — never transmitted to or kept on any server — and closing the tab clears everything away."
     },
     {
       "question": "My statement runs several pages — is that one conversion or several?",
@@ -138,7 +143,7 @@
     },
     {
       "question": "Which banks are supported?",
-      "answer": "Chase, Bank of America and Wells Fargo statement layouts at launch. If your bank isn't covered, email the statement — the support route on the methodology page adds unsupported layouts over time."
+      "answer": "The statement layouts covered at launch are listed under [When a statement won't convert](#when-it-wont-convert) above. If your bank is not on that list yet, email the statement — the support route described on the [methodology page](/methodology/) adds unsupported layouts over time."
     }
   ]
 }

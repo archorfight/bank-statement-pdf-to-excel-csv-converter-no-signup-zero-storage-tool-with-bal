@@ -59,9 +59,9 @@ export function SectionFigure({ image, eager }: { image: PageImage; eager?: bool
 
 export function CheckReport({ label }: { label: string }) {
   const lines: [string, string][] = [
-    ["Running sum of parsed rows", "$4,812.50"],
     ["Printed opening balance", "$1,000.00"],
-    ["Printed closing balance", "$4,812.50"],
+    ["Running sum of parsed rows", "$4,812.50"],
+    ["Printed closing balance", "matches the running sum"],
   ];
   return (
     <figure className="bsc-check-report" role="img" aria-label={label}>

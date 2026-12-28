@@ -58,7 +58,7 @@ function rich(text: string): ReactNode {
  * as content/how-to-convert-pdf-bank-statement.json freezes it; a guide hands
  * the reader to the tool (its CTA) rather than embedding it again.
  */
-export default function HowToConvertPdfBankStatementPage({ content, config }: PageProps) {
+export default function HowToConvertPdfBankStatementPage({ route, content, config }: PageProps) {
   const cta = content.ctas?.find((item) => item.primary) ?? content.ctas?.[0];
   return (
     <>
@@ -71,6 +71,11 @@ export default function HowToConvertPdfBankStatementPage({ content, config }: Pa
           lead={content.heroText}
           className="ss-doc-head"
         >
+          {route.lastModified ? (
+            <p className="ss-smallprint">
+              Last updated <time dateTime={route.lastModified}>{route.lastModified}</time>.
+            </p>
+          ) : null}
           {cta ? (
             <p>
               <a className="ss-primary" href={cta.href}>
