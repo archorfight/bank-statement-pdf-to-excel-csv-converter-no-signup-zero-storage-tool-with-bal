@@ -50,6 +50,11 @@
       "body": "Parsing runs entirely in your browser: the file is never uploaded, never stored, and gone when you close the tab — zero storage by design. The server sees only a daily page counter keyed to a hashed value, never your rows. The only data this site can hold is an email you give at sign-in and a payment record held by the payment provider. The [privacy policy](/privacy/) has the full detail."
     },
     {
+      "id": "excel-csv-quickbooks",
+      "title": "Bank statement to Excel, CSV or QuickBooks",
+      "body": "Converting a bank statement to Excel gives you an XLSX file that opens without an import wizard: one header row, dates in one column, descriptions in the next, amounts as real numbers your formulas can use. The free tier covers it, 2 pages a day with no signup, and every page is checked against the statement's printed balances before the download; [how the balance check works](/methodology/) explains the arithmetic behind that check.\n\nNeed the same rows in another tool? The CSV export is the same checked table as plain comma-separated values, which any spreadsheet or accounting program opens: Google Sheets, Numbers, LibreOffice, or an import into your bookkeeping software.\n\nFor QuickBooks, take the QBO download instead: a .qbo file carrying the verified rows in the format a Bank Feed import expects. XLSX and CSV export are free on every tier, while QBO export is unlocked on the paid plans; [the plans page](/pricing/) lists what each includes."
+    },
+    {
       "id": "faq",
       "title": "Questions",
       "body": "What people ask before they convert."
@@ -77,16 +82,16 @@
       "answer": "Tell us what went wrong first — most layout problems are fixable, and the [contact page](/contact/) is the fastest route. If the tool genuinely can't do the job you bought it for, the [refund policy](/refund/) explains when a refund applies and how to ask for one."
     },
     {
-      "question": "How do I convert a bank statement PDF to Excel (XLSX)?",
-      "answer": "Drop the PDF into the converter at the top of this page — no signup, and your first 2 pages a day are free. The parser runs entirely in your browser, so the file is never uploaded. It reads the rows into a table; check them against the statement's opening and closing balance, then take the .xlsx download. You get one header row, dates in one column, descriptions in the next, and amounts as real numbers your formulas can use."
+      "question": "Can I convert a bank statement to Excel for free?",
+      "answer": "Yes. Drop the PDF into the converter at the top of this page: your first 2 pages a day are free, with no signup. The parser runs entirely in your browser, so the file is never uploaded. Check the rows against the statement's opening and closing balance, then take the .xlsx download: one header row, dates in one column, descriptions in the next, and amounts as real numbers your formulas can use."
     },
     {
-      "question": "How do I export a bank statement to CSV?",
-      "answer": "Convert the statement the same way — drop in the PDF, fix any row that needs it, press Verify balances — then take the .csv download instead of the Excel one. The CSV export is available on every tier and takes the checked table exactly as it stands: one header row with plain [comma-separated values](https://en.wikipedia.org/wiki/Comma-separated_values) — date, description and amount — that any spreadsheet or import tool opens."
+      "question": "Can I get my statement as CSV?",
+      "answer": "Yes. Convert the PDF as usual, fix any row that needs it, press Verify balances, then take the .csv download instead of the Excel one. The CSV export is available on every tier and takes the checked table exactly as it stands: one header row with plain [comma-separated values](https://en.wikipedia.org/wiki/Comma-separated_values) carrying date, description and amount, which any spreadsheet or accounting import tool opens."
     },
     {
-      "question": "How do I get a QuickBooks-ready QBO file from a bank statement?",
-      "answer": "Convert the PDF to a balance-checked table first, then choose the .qbo download. A QBO file carries those same verified rows in the format a QuickBooks Bank Feed import expects. QBO export is unlocked on the paid plans — [the plans page](/pricing/) lists what each includes — while the transaction table itself is identical on every tier."
+      "question": "Can I export a bank statement for QuickBooks?",
+      "answer": "Yes, two ways. The .xlsx and .csv downloads are free on every tier for a manual import, while paid plans unlock the .qbo download, which carries the verified rows in the format a QuickBooks Bank Feed import expects. [The plans page](/pricing/) lists what each tier includes."
     }
   ],
   "schema": {
