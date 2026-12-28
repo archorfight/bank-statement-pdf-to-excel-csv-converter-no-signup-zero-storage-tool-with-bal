@@ -83,7 +83,7 @@
     },
     {
       "question": "Can I convert a bank statement to Excel for free?",
-      "answer": "Yes. Drop the PDF into the converter at the top of this page: your first 2 pages a day are free, with no signup. The parser runs entirely in your browser, so the file is never uploaded. Check the rows against the statement's opening and closing balance, then take the .xlsx download: one header row, dates in one column, descriptions in the next, and amounts as real numbers your formulas can use."
+      "answer": "Yes. Drop the PDF into the converter at the top of this page: your first 2 pages a day are free, with no signup. The parser runs entirely in your browser, so the file is never uploaded. Check the rows against the statement's opening and closing balance, then take the .xlsx download — its columns are described in [Bank statement to Excel, CSV or QuickBooks](#excel-csv-quickbooks) above."
     },
     {
       "question": "Can I get my statement as CSV?",

@@ -14,9 +14,22 @@ function Paragraphs({ text }: { text: string }) {
     .filter(Boolean);
   return (
     <>
-      {chunks.map((chunk, index) => (
-        <p key={index}>{inline(chunk)}</p>
-      ))}
+      {chunks.map((chunk, index) => {
+        const lines = chunk
+          .split("\n")
+          .map((line) => line.trim())
+          .filter(Boolean);
+        if (lines.length > 1 && lines.every((line) => line.startsWith("- "))) {
+          return (
+            <ul key={index}>
+              {lines.map((line, i) => (
+                <li key={i}>{inline(line.slice(2))}</li>
+              ))}
+            </ul>
+          );
+        }
+        return <p key={index}>{inline(chunk)}</p>;
+      })}
     </>
   );
 }

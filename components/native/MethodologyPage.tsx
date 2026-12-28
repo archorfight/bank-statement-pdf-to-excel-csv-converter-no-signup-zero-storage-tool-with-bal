@@ -85,26 +85,28 @@ export default function MethodologyPage({ route, content, config }: PageProps) {
             </p>
           ) : null}
         </Section>
-        {content.sections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} level={2}>
-            {rich(
-              section.body ?? "",
-              section.id === "pipeline" ? (
-                <LedgerFlow
-                  label="The conversion pipeline drawn in code: the PDF is dropped in, the rows are read locally in the browser, the balances are verified, then export"
-                  steps={["Drop the PDF in", "Rows read locally", "Balances verified", "XLSX / CSV out"]}
-                />
-              ) : section.id === "balance-check" ? (
-                <CheckReport label="An example balance-check report: the running sum of the parsed rows, the printed opening and closing balances it was checked against, and a pass" />
-              ) : section.id === "limits" ? (
-                <LimitsFigure label="Where accuracy is guaranteed and where it is not: a text-based statement with characters and clear columns parses row by row; a scanned, image-only statement is flagged instead of exported" />
-              ) : section.id === "verify-yourself" ? (
-                <LedgerFlow
-                  label="The four self-verification steps drawn in order: match the printed balances, confirm the check passed, spot-check rows, then check the first and last rows"
-                  steps={["Match balances", "Confirm the pass", "Spot-check rows", "First & last rows"]}
-                />
-              ) : null,
-            )}
+        {content.sections.map((section) => {
+          // Each section's figure sits in the Section's own aside column, beside
+          // the prose, so no section leaves the page's right half empty.
+          const visual =
+            section.id === "pipeline" ? (
+              <LedgerFlow
+                label="The conversion pipeline drawn in code: the PDF is dropped in, the rows are read locally in the browser, the balances are verified, then export"
+                steps={["Drop the PDF in", "Rows read locally", "Balances verified", "XLSX / CSV out"]}
+              />
+            ) : section.id === "balance-check" ? (
+              <CheckReport label="An example balance-check report: the running sum of the parsed rows, the printed opening and closing balances it was checked against, and a pass" />
+            ) : section.id === "limits" ? (
+              <LimitsFigure label="Where accuracy is guaranteed and where it is not: a text-based statement with characters and clear columns parses row by row; a scanned, image-only statement is flagged instead of exported" />
+            ) : section.id === "verify-yourself" ? (
+              <LedgerFlow
+                label="The four self-verification steps drawn in order: match the printed balances, confirm the check passed, spot-check rows, then check the first and last rows"
+                steps={["Match balances", "Confirm the pass", "Spot-check rows", "First & last rows"]}
+              />
+            ) : null;
+          return (
+            <Section key={section.id} id={section.id} title={section.title} level={2} aside={visual}>
+              {rich(section.body ?? "")}
             {section.table ? <SectionTable table={section.table} /> : null}
             {section.items?.length ? (
               <Cards>
@@ -116,8 +118,9 @@ export default function MethodologyPage({ route, content, config }: PageProps) {
                 ))}
               </Cards>
             ) : null}
-          </Section>
-        ))}
+            </Section>
+          );
+        })}
         {content.faq?.length ? (
           <Section id="methodology-questions" title="Questions" level={2}>
             <Faq items={content.faq.map((item) => ({ question: item.question, answer: item.answer }))} />
