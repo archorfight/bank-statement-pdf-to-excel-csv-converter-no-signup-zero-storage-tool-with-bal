@@ -40,12 +40,22 @@ function rich(text: string, afterFirst?: ReactNode): ReactNode {
         </ul>
       );
     } else if (lines.length > 1 && lines.every((line) => /^\d+\.\s/.test(line))) {
+      // A numbered list is the steps it names, so it renders as the kit's split
+      // card row — one card per step, its bold lead as the card heading — rather
+      // than one long list block (see the /methodology/ prose-wall repair).
       rendered = (
-        <ol>
-          {lines.map((line, i) => (
-            <li key={i}>{runs(line.replace(/^\d+\.\s*/, ""))}</li>
-          ))}
-        </ol>
+        <Cards>
+          {lines.map((line, i) => {
+            const step = line.replace(/^\d+\.\s*/, "");
+            const lead = step.match(/^\*\*([^*]+)\*\*\s*([\s\S]*)$/);
+            return (
+              <div key={i}>
+                <h3>{lead ? lead[1] : `Step ${i + 1}`}</h3>
+                {lead ? runs(lead[2].trim()) : runs(step)}
+              </div>
+            );
+          })}
+        </Cards>
       );
     } else {
       rendered = <p>{runs(chunk)}</p>;
