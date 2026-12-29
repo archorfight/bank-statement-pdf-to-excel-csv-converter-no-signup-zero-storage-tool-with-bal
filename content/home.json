@@ -38,7 +38,7 @@
     {
       "id": "worked-example",
       "title": "A worked example: one real statement, before and after",
-      "body": "Take a plain monthly statement — say a checking account that opens at $2,410.55 and closes at $1,987.20. The PDF prints the rows as text; the converter turns them into a real table you can edit on this page before you export.\n\n当场用页面上的转换器：本地解析账单 PDF、校验余额，然后取走「Download .xlsx」「Download .csv」或记账软件用的导入文件.\n\nRows come out exactly as printed; edit any cell with the × and pencil controls before you export.",
+      "body": "Take a plain monthly statement — say a checking account that opens at $2,410.55 and closes at $1,987.20. The PDF prints the rows as text; the converter turns them into a real table you can edit on this page before you export.\n\nUse the converter on this page: parse your statement PDF locally, verify the balances, then take the Download .xlsx or Download .csv file (or the accounting-software import file).\n\nRows come out exactly as printed; edit any cell with the × and pencil controls before you export.",
       "table": {
         "caption": "Statement rows, after conversion",
         "columns": [
