@@ -25,15 +25,28 @@ const stepGist = (body: string) => sentenceParts(body)[0];
 const stepDetail = (body: string) => sentenceParts(body)[1];
 
 function Body({ text }: { text: string }) {
+  const chunks = String(text ?? "")
+    .split(/\n\n+/)
+    .map((chunk) => chunk.trim())
+    .filter(Boolean);
   return (
     <>
-      {text
-        .split(/\n\n+/)
-        .map((chunk) => chunk.trim())
-        .filter(Boolean)
-        .map((chunk, index) => (
-          <p key={index}>{inline(chunk)}</p>
-        ))}
+      {chunks.map((chunk, index) => {
+        const lines = chunk
+          .split("\n")
+          .map((line) => line.trim())
+          .filter(Boolean);
+        if (lines.length > 1 && lines.every((line) => line.startsWith("- "))) {
+          return (
+            <ul key={index}>
+              {lines.map((line, i) => (
+                <li key={i}>{inline(line.slice(2))}</li>
+              ))}
+            </ul>
+          );
+        }
+        return <p key={index}>{inline(chunk)}</p>;
+      })}
     </>
   );
 }
@@ -155,6 +168,7 @@ export default function HomePage({ route, content, config }: PageProps) {
           const s = block.section;
           return (
             <Section key={s.id ?? index} id={s.id} title={s.title} level={2}>
+              {s.image ? <SectionFigure image={s.image} /> : null}
               <Body text={s.body} />
               {s.id === "privacy" ? (
                 <LedgerFlow
