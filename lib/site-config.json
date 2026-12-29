@@ -574,6 +574,16 @@
             "type": "group",
             "children": [
               {
+                "type": "table",
+                "variant": "worked example: converted statement as an editable three-column table with its balance-check note",
+                "source": "worked-example"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
                 "type": "dataGrid",
                 "variant": "format-rules: one ruled row per export format with right-ali",
                 "source": "formats"
