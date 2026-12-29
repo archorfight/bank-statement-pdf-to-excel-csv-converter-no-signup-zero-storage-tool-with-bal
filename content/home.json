@@ -36,6 +36,78 @@
       ]
     },
     {
+      "id": "worked-example",
+      "title": "A worked example: one real statement, before and after",
+      "body": "Take a plain monthly statement — say a checking account that opens at $2,410.55 and closes at $1,987.20. The PDF prints the rows as text; the converter turns them into a real table you can edit on this page before you export.\n\nUse the converter on this page: parse your statement PDF locally, verify the balances, then take the Download .xlsx or Download .csv file (or the accounting-software import file).\n\nRows come out exactly as printed; edit any cell with the × and pencil controls before you export.",
+      "table": {
+        "caption": "Statement rows, after conversion",
+        "columns": [
+          "Date",
+          "Description",
+          "Amount"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Mar 01",
+              "Opening balance",
+              "$2,410.55"
+            ]
+          },
+          {
+            "cells": [
+              "Mar 04",
+              "POS DEBIT SQ *CORNER CAFE",
+              "-$6.40"
+            ]
+          },
+          {
+            "cells": [
+              "Mar 08",
+              "DIRECT DEP PAYROLL ACME",
+              "+$1,820.00"
+            ]
+          },
+          {
+            "cells": [
+              "Mar 12",
+              "ACH WEB PMT CITY POWER",
+              "-$94.17"
+            ]
+          },
+          {
+            "cells": [
+              "Mar 15",
+              "CHECK 1042 RENT",
+              "-$1,500.00"
+            ]
+          },
+          {
+            "cells": [
+              "Mar 18",
+              "POS DEBIT GROCERY OUT",
+              "-$142.78"
+            ]
+          },
+          {
+            "cells": [
+              "Mar 22",
+              "ATM WD 5TH & MAIN",
+              "-$60.00"
+            ]
+          },
+          {
+            "cells": [
+              "Mar 31",
+              "Closing balance",
+              "$1,987.20"
+            ]
+          }
+        ],
+        "note": "The amounts walk from $2,410.55 to $1,987.20, so Verify balances passes: 2,410.55 − 6.40 + 1,820.00 − 94.17 − 1,500.00 − 142.78 − 60.00 = 1,987.20. If your own statement is off by one row, the check names the exact row where the walk breaks."
+      }
+    },
+    {
       "id": "formats",
       "title": "Excel and QuickBooks, without the cleanup",
       "image": {

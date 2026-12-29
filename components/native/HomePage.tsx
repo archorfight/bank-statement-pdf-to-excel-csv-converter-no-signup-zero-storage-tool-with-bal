@@ -1,5 +1,9 @@
 import { Closing, Faq, HeroTool, Section, inline } from "@/components/Layout";
-import { LedgerFlow, SectionFigure } from "@/components/native/SectionVisuals";
+import {
+  LedgerFlow,
+  SectionFigure,
+  SectionTable,
+} from "@/components/native/SectionVisuals";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import StatementConverter from "./StatementConverter";
@@ -36,7 +40,9 @@ function Body({ text }: { text: string }) {
 
 type Block =
   | { kind: "duo"; main: SectionT; aside: SectionT }
+  | { kind: "steps"; section: SectionT }
   | { kind: "rows"; section: SectionT }
+  | { kind: "table"; section: SectionT }
   | { kind: "faq"; section: SectionT }
   | { kind: "prose"; section: SectionT };
 
@@ -49,16 +55,24 @@ type Block =
  */
 function sectionBlocks(sections: SectionT[], hasFaq: boolean): Block[] {
   const blocks: Block[] = [];
-  const isProse = (s: SectionT) => !s.steps?.length && !s.items?.length;
+  // A prose section with a table is its own exhibit, never the steps' margin
+  // note, and never consumed as one.
+  const isProse = (s: SectionT) => !s.steps?.length && !s.items?.length && !s.table;
   for (let i = 0; i < sections.length; i++) {
     const section = sections[i];
     if (section.steps?.length) {
       const next = sections[i + 1];
       const aside = next && isProse(next) ? next : undefined;
       if (aside) i++;
-      blocks.push({ kind: "duo", main: section, aside: aside ?? section });
+      blocks.push(
+        aside
+          ? { kind: "duo", main: section, aside }
+          : { kind: "steps", section },
+      );
     } else if (section.items?.length) {
       blocks.push({ kind: "rows", section });
+    } else if (section.table?.rows.length) {
+      blocks.push({ kind: "table", section });
     } else if (hasFaq && i === sections.length - 1) {
       blocks.push({ kind: "faq", section });
     } else {
@@ -88,13 +102,18 @@ export default function HomePage({ route, content, config }: PageProps) {
       </HeroTool>
       <main id="main">
         {blocks.map((block, index) => {
-          if (block.kind === "duo") {
+          if (block.kind === "duo" || block.kind === "steps") {
+            const main = block.kind === "steps" ? block.section : block.main;
+            const aside = block.kind === "duo" ? block.aside : undefined;
             return (
-              <div className="ss-container bsc-duo" key={block.main.id ?? index}>
-                <Section id={block.main.id} title={block.main.title} level={2}>
-                  <Body text={block.main.body} />
+              <div
+                className={aside ? "ss-container bsc-duo" : "ss-container"}
+                key={main.id ?? index}
+              >
+                <Section id={main.id} title={main.title} level={2}>
+                  <Body text={main.body} />
                   <ol className="bsc-ledger-steps">
-                    {block.main.steps?.map((step, n) => (
+                    {main.steps?.map((step, n) => (
                       <li key={step.title}>
                         <span className="bsc-step-no">{n + 1}</span>
                         <span className="bsc-step-body">
@@ -112,13 +131,25 @@ export default function HomePage({ route, content, config }: PageProps) {
                     steps={["Drop the PDF in", "Rows read locally", "Balances verified", "XLSX / CSV out"]}
                   />
                 </Section>
-                <div className="bsc-margin-note">
-                  <Section id={block.aside.id} title={block.aside.title} level={2}>
-                    {block.aside.image ? <SectionFigure image={block.aside.image} eager /> : null}
-                    <Body text={block.aside.body} />
-                  </Section>
-                </div>
+                {aside ? (
+                  <div className="bsc-margin-note">
+                    <Section id={aside.id} title={aside.title} level={2}>
+                      {aside.image ? <SectionFigure image={aside.image} eager /> : null}
+                      <Body text={aside.body} />
+                    </Section>
+                  </div>
+                ) : null}
               </div>
+            );
+          }
+          if (block.kind === "table") {
+            const s = block.section;
+            return (
+              <Section key={s.id ?? index} id={s.id} title={s.title} level={2}>
+                <Body text={s.body} />
+                {s.table ? <SectionTable table={s.table} /> : null}
+                {s.table?.note ? <p className="ss-smallprint">{s.table.note}</p> : null}
+              </Section>
             );
           }
           const s = block.section;
