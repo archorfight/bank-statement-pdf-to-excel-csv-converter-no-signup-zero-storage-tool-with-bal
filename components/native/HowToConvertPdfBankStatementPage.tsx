@@ -90,9 +90,11 @@ export default function HowToConvertPdfBankStatementPage({ route, content, confi
             id={section.id}
             title={section.title}
             level={2}
-            aside={section.table ? <SectionTable table={section.table} /> : null}
           >
             {rich(section.body ?? "")}
+            {/* A table only 230-390px tall leaves its aside column 800px empty
+                beside the prose; it spans the columns below the prose instead. */}
+            {section.table ? <SectionTable table={section.table} /> : null}
             {section.items?.length ? (
               <Cards>
                 {(section.items as Item[]).map((item) => (

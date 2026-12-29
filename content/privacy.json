@@ -8,19 +8,19 @@
     {
       "id": "data-categories",
       "title": "Data Categories",
-      "body": "This site processes the following categories of data. No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted.",
+      "body": "This site processes the following categories of data. No personal data beyond what is listed here is collected. How long each category is kept is stated under Retention. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted.",
       "items": [
         {
           "title": "What a visitor gives the tool (files, text, settings)",
-          "body": "Source: the visitor. Purpose: to do the job the visitor asked for. Retention: only for the request; not kept after it unless the visitor saves it. Processor: the visitor's own browser. Legal basis: contract."
+          "body": "Source: the visitor. Purpose: to do the job the visitor asked for. Processor: the visitor's own browser. Legal basis: contract."
         },
         {
           "title": "Account email",
-          "body": "Source: the visitor, at sign-in. Purpose: sign-in, purchases and the receipts and notices that go with them. Retention: while the account is open, then deleted on request. Processor: the site's sign-in provider. Legal basis: contract."
+          "body": "Source: the visitor, at sign-in. Purpose: sign-in, purchases and the receipts and notices that go with them. Processor: the site's sign-in provider. Legal basis: contract."
         },
         {
           "title": "Payment details",
-          "body": "Source: the visitor, at checkout. Purpose: to take payment. Retention: held by the payment provider, never by this site. Processor: the hosted payment provider. Legal basis: contract."
+          "body": "Source: the visitor, at checkout. Purpose: to take payment. Processor: the hosted payment provider. Legal basis: contract."
         }
       ]
     },

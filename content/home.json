@@ -38,7 +38,7 @@
     {
       "id": "worked-example",
       "title": "A worked example: one real statement, before and after",
-      "body": "Take a plain monthly statement — say a checking account that opens at $2,410.55 and closes at $1,987.20. The PDF prints the rows as text; the converter turns them into a real table you can edit on this page before you export.\n\nUse the converter on this page: parse your statement PDF locally, verify the balances, then take the Download .xlsx or Download .csv file (or the accounting-software import file).\n\nRows come out exactly as printed; edit any cell with the × and pencil controls before you export.",
+      "body": "Take a plain monthly statement — say a checking account whose printed opening and closing balances bookend a month of rows. The PDF prints the rows as text; the converter turns them into a real table you can edit on this page before you export.\n\nUse the converter on this page in three moves:\n\n- Parse your statement PDF locally — nothing uploads.\n- Verify the balances against the figures the statement prints.\n- Take the Download .xlsx or Download .csv file (or the accounting-software import file).\n\nRows come out exactly as printed; edit any cell with the × and pencil controls before you export.",
       "table": {
         "caption": "Statement rows, after conversion",
         "columns": [
@@ -119,7 +119,7 @@
     {
       "id": "privacy",
       "title": "Your statement stays yours",
-      "body": "Parsing runs entirely in your browser: the file is never uploaded, never stored, and gone when you close the tab — zero storage by design. The server sees only a daily page counter keyed to a hashed value, never your rows. The only data this site can hold is an email you give at sign-in and a payment record held by the payment provider. The [privacy policy](/privacy/) has the full detail."
+      "body": "Parsing runs entirely in your browser: the file is never uploaded, never stored, and gone when you close the tab — zero storage by design. The server sees only a daily page counter keyed to a hashed value, never your rows. That is the point of a bank statement converter that holds nothing: a statement the tool never receives is a statement it cannot leak.\n\n- The only account data this site can hold is an email you give at sign-in.\n- Payment details are held by the payment provider, never by this site.\n\nThe [privacy policy](/privacy/) has the full detail."
     },
     {
       "id": "excel-csv-quickbooks",

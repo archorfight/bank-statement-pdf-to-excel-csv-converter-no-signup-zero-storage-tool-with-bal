@@ -88,6 +88,9 @@ export default function MethodologyPage({ route, content, config }: PageProps) {
         {content.sections.map((section) => {
           // Each section's figure sits in the Section's own aside column, beside
           // the prose, so no section leaves the page's right half empty.
+          // A 58px diagram drowns in the aside column beside 760px of prose;
+          // the pipeline's flow spans the columns below its prose instead.
+          const inFlow = section.id === "pipeline";
           const visual =
             section.id === "pipeline" ? (
               <LedgerFlow
@@ -105,8 +108,9 @@ export default function MethodologyPage({ route, content, config }: PageProps) {
               />
             ) : null;
           return (
-            <Section key={section.id} id={section.id} title={section.title} level={2} aside={visual}>
+            <Section key={section.id} id={section.id} title={section.title} level={2} aside={inFlow ? null : visual}>
               {rich(section.body ?? "")}
+              {inFlow ? visual : null}
             {section.table ? <SectionTable table={section.table} /> : null}
             {section.items?.length ? (
               <Cards>
