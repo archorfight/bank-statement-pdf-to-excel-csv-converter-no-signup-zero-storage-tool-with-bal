@@ -38,7 +38,7 @@
     {
       "id": "worked-example",
       "title": "A worked example: one real statement, before and after",
-      "body": "Take a plain monthly statement — say a checking account whose printed opening and closing balances bookend a month of rows. The PDF prints the rows as text; the converter turns them into a real table you can edit on this page before you export.\n\nUse the converter on this page in three moves:\n\n- Parse your statement PDF locally — nothing uploads.\n- Verify the balances against the figures the statement prints.\n- Take the Download .xlsx or Download .csv file (or the accounting-software import file).\n\nRows come out exactly as printed; edit any cell with the × and pencil controls before you export.",
+      "body": "Take a plain monthly statement — say a checking account whose printed opening and closing balances bookend a month of rows. The PDF prints the rows as text; the converter turns them into a real table you can edit on this page before you export.\n\nUse the converter on this page in three moves:\n\n- Parse your statement PDF locally — nothing uploads.\n- Verify the balances against the figures the statement prints.\n- Take the Download .xlsx or Download .csv file (or the accounting-software import file).\n\nRows come out exactly as printed; edit any cell with the × and pencil controls before you export. Watch the signs in the table below: the bank statement converter keeps a withdrawal negative and a deposit positive, which is what lets the rows walk to a printed balance.",
       "table": {
         "caption": "Statement rows, after conversion",
         "columns": [
@@ -104,7 +104,7 @@
             ]
           }
         ],
-        "note": "The amounts walk from $2,410.55 to $1,987.20, so Verify balances passes: 2,410.55 − 6.40 + 1,820.00 − 94.17 − 1,500.00 − 142.78 − 60.00 = 1,987.20. If your own statement is off by one row, the check names the exact row where the walk breaks."
+        "note": "Verify balances walks the amounts against the statement's two printed balances; if your own statement is off by one row, the check names the exact row where the walk breaks."
       }
     },
     {
@@ -114,7 +114,7 @@
         "src": "/images/ledger-motif.png",
         "alt": "Abstract drawing of ruled ledger lines with one highlighted balance line"
       },
-      "body": "The no-cleanup promise is literal: nothing to retype and no text-to-columns to run — the checked rows land as a finished worksheet, so the bookkeeping starts on the download itself.\n\nConverting a bank statement to QuickBooks means a [QBO file](https://quickbooks.intuit.com/learn-support/en-us/bank-transactions/import-bank-transactions-from-a-csv-qbo-or-qfx-file/00/380731) carrying the same verified rows for a Bank Feed import.\n\nEvery tier gets the same transaction table; only the formats, page allowance and batch size change."
+      "body": "The no-cleanup promise is literal: nothing to retype and no text-to-columns to run — the checked rows land as a finished worksheet, so the bookkeeping starts on the download itself.\n\nConverting a bank statement to QuickBooks means a [QBO file](https://quickbooks.intuit.com/learn-support/en-us/bank-transactions/import-bank-transactions-from-a-csv-qbo-or-qfx-file/00/380731) carrying the same verified rows for a Bank Feed import.\n\nEvery tier gets the same transaction table; only the formats, page allowance and batch size change. One parse feeds every format: the bank statement converter writes XLSX, CSV and QBO from the same checked table, so the three files can never disagree."
     },
     {
       "id": "privacy",
@@ -124,7 +124,7 @@
     {
       "id": "excel-csv-quickbooks",
       "title": "Bank statement to Excel, CSV or QuickBooks",
-      "body": "Converting a bank statement to Excel gives you an XLSX file that opens without an import wizard: one header row, dates in one column, descriptions in the next, amounts as real numbers your formulas can use. The free tier covers it, 2 pages a day with no signup, and every page is checked against the statement's printed balances before the download; [how the balance check works](/methodology/) explains the arithmetic behind that check.\n\nNeed the same rows in another tool? The CSV export is the same checked table as plain comma-separated values, which any spreadsheet or accounting program opens: Google Sheets, Numbers, LibreOffice, or an import into your bookkeeping software.\n\nFor QuickBooks, take the QBO download instead: a .qbo file carrying the verified rows in the format a Bank Feed import expects. XLSX and CSV export are free on every tier, while QBO export is unlocked on the paid plans; [the plans page](/pricing/) lists what each includes."
+      "body": "Converting a bank statement to Excel gives you an XLSX file that opens without an import wizard: one header row, dates in one column, descriptions in the next, amounts as real numbers your formulas can use. The free tier covers it, 2 pages a day with no signup, and every page is checked against the statement's printed balances before the download; [how the balance check works](/methodology/) explains the arithmetic behind that check.\n\nNeed the same rows in another tool? The CSV export is the same checked table as plain comma-separated values, which any spreadsheet or accounting program opens: Google Sheets, Numbers, LibreOffice, or an import into your bookkeeping software.\n\nFor QuickBooks, take the QBO download instead: a .qbo file carrying the verified rows in the format a Bank Feed import expects. XLSX and CSV export are free on every tier, while QBO export is unlocked on the paid plans; [the plans page](/pricing/) lists what each includes. And an edit you make on this page flows through: the bank statement converter writes your corrected rows, not the PDF's originals, in whichever format you take."
     },
     {
       "id": "faq",
@@ -135,7 +135,7 @@
   "faq": [
     {
       "question": "Which banks does the converter work with?",
-      "answer": "It reads the standard table layouts US banks print on their statements — date, description, amount in labeled columns. If your statement comes out with wrong rows, tell us the bank and what the rows should say through the [contact page](/contact/); Pro plans add priority support for layouts that don't parse on the first try."
+      "answer": "It reads the standard table layouts US banks print on their statements — date, description, amount in labeled columns. If your statement comes out with wrong rows, tell us the bank and what the rows should say through the [contact page](/contact/); Pro plans add priority support for layouts that don't parse on the first try. If a layout comes out scrambled, the bank statement converter points at the row that breaks the arithmetic instead of exporting rows it cannot vouch for."
     },
     {
       "question": "What does the balance check actually catch?",
